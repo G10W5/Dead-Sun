@@ -43,6 +43,7 @@ public class ModConfig {
     private int minGroupSize = 3;
     private int maxGroupSize = 8;
     private boolean allowBabyZombies = true;
+    private boolean allowOtherHostileMobs = false;
 
     // --- New fields: Days-Before-Activation ---
     private int daysBeforeActivation = 0;
@@ -128,6 +129,7 @@ public class ModConfig {
     public int getMinGroupSize() { return minGroupSize; }
     public int getMaxGroupSize() { return maxGroupSize; }
     public boolean isAllowBabyZombies() { return allowBabyZombies; }
+    public boolean isAllowOtherHostileMobs() { return allowOtherHostileMobs; }
 
     // --- New getters ---
     public int getDaysBeforeActivation() { return daysBeforeActivation; }
@@ -199,6 +201,7 @@ public class ModConfig {
     public void setMinGroupSize(int v) { this.minGroupSize = v; }
     public void setMaxGroupSize(int v) { this.maxGroupSize = v; }
     public void setAllowBabyZombies(boolean v) { this.allowBabyZombies = v; }
+    public void setAllowOtherHostileMobs(boolean v) { this.allowOtherHostileMobs = v; }
 
     // --- New setters ---
     public void setDaysBeforeActivation(int v) { this.daysBeforeActivation = v; }
@@ -270,6 +273,7 @@ public class ModConfig {
     public static int getMinGroupSizeValue() { return INSTANCE.minGroupSize; }
     public static int getMaxGroupSizeValue() { return INSTANCE.maxGroupSize; }
     public static boolean isAllowBabyZombiesValue() { return INSTANCE.allowBabyZombies; }
+    public static boolean isAllowOtherHostileMobsValue() { return INSTANCE.allowOtherHostileMobs; }
 
     // --- New static accessors ---
     public static int getDaysBeforeActivationValue() { return INSTANCE.daysBeforeActivation; }

@@ -18,8 +18,8 @@ public class HordeHandler {
         if (!ModConfig.isWanderingHordesValue()) return;
         if (!isFeaturesActive(level)) return;
 
-        long now = System.currentTimeMillis();
-        int frequencyMs = ModConfig.getHordeFrequencyValue() * 1000;
+        long now = level.getGameTime();
+        long frequencyTicks = ModConfig.getHordeFrequencyValue() * 20L;
 
         List<ServerPlayer> players = level.players();
         for (ServerPlayer player : players) {
@@ -28,7 +28,7 @@ public class HordeHandler {
 
             java.util.UUID playerId = player.getUUID();
             Long lastTime = LAST_WAYPOINT_TIME.get(playerId);
-            if (lastTime != null && now - lastTime < frequencyMs) continue;
+            if (lastTime != null && now >= lastTime && now - lastTime < frequencyTicks) continue;
 
             LAST_WAYPOINT_TIME.put(playerId, now);
             spawnHorde(level, player);
@@ -51,7 +51,7 @@ public class HordeHandler {
                 waypoint.getX() + attractRange, waypoint.getY() + 16, waypoint.getZ() + attractRange
         );
 
-        List<Zombie> zombies = level.getEntitiesOfClass(Zombie.class, box, e -> true);
+        List<Zombie> zombies = level.getEntitiesOfClass(Zombie.class, box, e -> e.getTarget() == null);
         for (Zombie zombie : zombies) {
             if (zombie.distanceTo(player) > range * 1.5) continue;
             zombie.getNavigation().moveTo(waypoint.getX() + 0.5, waypoint.getY(), waypoint.getZ() + 0.5, 1.0);

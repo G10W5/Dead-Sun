@@ -60,7 +60,8 @@ public class ZombieSpawnHandler {
 
             int nearbyZombies = countNearbyZombies(level, player);
             int cap = Math.min(spawnDensity, maxDimension);
-            int toSpawn = Math.min(cap - nearbyZombies, 5);
+            int maxPerTick = ModConfig.isGroupSpawningValue() ? Math.max(5, ModConfig.getMaxGroupSizeValue()) : 5;
+            int toSpawn = Math.min(cap - nearbyZombies, maxPerTick);
             if (toSpawn <= 0) continue;
 
             boolean playerOnSurface = level.canSeeSky(player.blockPosition().above());
@@ -128,12 +129,9 @@ public class ZombieSpawnHandler {
         BlockPos center = findSpawnPosition(level, player, maxDist, minDist, playerOnSurface, isEnd, isNether);
         if (center == null) return;
 
-        int groupSize;
-        if (level.getRandom().nextFloat() < 0.3f) {
-            groupSize = 8 + level.getRandom().nextInt(5);
-        } else {
-            groupSize = 2 + level.getRandom().nextInt(2);
-        }
+        int minGroup = Math.max(1, ModConfig.getMinGroupSizeValue());
+        int maxGroup = Math.max(minGroup, ModConfig.getMaxGroupSizeValue());
+        int groupSize = minGroup + level.getRandom().nextInt(maxGroup - minGroup + 1);
         groupSize = Math.min(groupSize, total);
 
         spawnZombie(level, center);
@@ -148,7 +146,7 @@ public class ZombieSpawnHandler {
             if (groundY == NOT_FOUND) continue;
 
             BlockPos gpos = new BlockPos(gx, groundY + 1, gz);
-            if (isValidSpawnPos(level, gpos) && !checkBlockLight(level, gpos) && !isNearbyTorch(level, gpos)) {
+            if (isValidSpawnPos(level, gpos) && checkBlockLight(level, gpos) && !isNearbyTorch(level, gpos)) {
                 spawnZombie(level, gpos);
             }
         }
@@ -240,7 +238,7 @@ public class ZombieSpawnHandler {
         BlockState below = level.getBlockState(pos.below());
         BlockState at = level.getBlockState(pos);
         BlockState above = level.getBlockState(pos.above());
-        return below.blocksMotion() && !at.blocksMotion() && !above.blocksMotion();
+        return below.blocksMotion() && !at.blocksMotion() && !above.blocksMotion() && at.getFluidState().isEmpty();
     }
 
     private static boolean checkBlockLight(ServerLevel level, BlockPos pos) {
@@ -250,7 +248,7 @@ public class ZombieSpawnHandler {
     }
 
     private static boolean isNearbyTorch(ServerLevel level, BlockPos pos) {
-        int radius = Math.min(ModConfig.getTorchRadiusValue(), 8);
+        int radius = ModConfig.getTorchRadiusValue();
         for (int x = -radius; x <= radius; x++) {
             for (int z = -radius; z <= radius; z++) {
                 for (int y = -2; y <= 4; y++) {

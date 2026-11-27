@@ -159,24 +159,36 @@ public class ZombieVariantHandler {
     private static void tickBrute(ServerLevel level, Zombie zombie) {
     }
 
-    private static void tickExploder(ServerLevel level, Zombie zombie) {
-        Player nearest = level.getNearestPlayer(zombie, 16.0);
-        if (nearest == null) return;
-        if (nearest.isCreative() || nearest.isSpectator()) return;
+    public static void clearFuse(int entityId) {
+        FUSE_TIMERS.remove(entityId);
+    }
 
-        double dist = zombie.distanceTo(nearest);
+    private static void tickExploder(ServerLevel level, Zombie zombie) {
+        if (FUSE_TIMERS.size() > 64) {
+            FUSE_TIMERS.keySet().removeIf(id -> {
+                var e = level.getEntity(id);
+                return e == null || !e.isAlive();
+            });
+        }
+
         int entityId = zombie.getId();
         boolean alreadyFusing = FUSE_TIMERS.containsKey(entityId);
 
-        boolean canSee = zombie.hasLineOfSight(nearest);
-        boolean inRange = dist <= 3.0;
+        Player nearest = level.getNearestPlayer(zombie, 16.0);
+        boolean validTarget = nearest != null && !nearest.isCreative() && !nearest.isSpectator();
+
+        if (!alreadyFusing && !validTarget) return;
+
+        boolean canSee = validTarget && zombie.hasLineOfSight(nearest);
+        boolean inRange = validTarget && zombie.distanceTo(nearest) <= 3.0;
 
         if (inRange && canSee && !alreadyFusing) {
             FUSE_TIMERS.put(entityId, ModConfig.getExploderFuseTimeValue());
             zombie.playSound(SoundEvents.TNT_PRIMED, 1.0f, 1.0f);
+            alreadyFusing = true;
         }
 
-        if (alreadyFusing || (inRange && canSee)) {
+        if (alreadyFusing) {
             int fuse = FUSE_TIMERS.getOrDefault(entityId, ModConfig.getExploderFuseTimeValue());
             fuse--;
             FUSE_TIMERS.put(entityId, fuse);

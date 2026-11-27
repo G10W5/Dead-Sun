@@ -1,6 +1,7 @@
 package com.example.deadsun.mixin;
 
 import com.example.deadsun.awareness.AlphaZombieHandler;
+import com.example.deadsun.awareness.ZombieVariantHandler;
 import com.example.deadsun.config.ModConfig;
 import com.example.deadsun.registry.ModItems;
 import net.minecraft.server.level.ServerLevel;
@@ -22,6 +23,7 @@ public abstract class LivingEntityMixin {
 
         LivingEntity self = (LivingEntity) (Object) this;
         if (self instanceof Zombie zombie) {
+            ZombieVariantHandler.clearFuse(zombie.getId());
             if (AlphaZombieHandler.isAlpha(zombie)) {
                 self.spawnAtLocation(level, ModItems.LOOT_BAG);
                 self.spawnAtLocation(level, Items.ENDER_PEARL);

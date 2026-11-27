@@ -8,11 +8,11 @@ The sun no longer protects you. Zombies spawn in broad daylight, torches are you
 
 ## The Apocalypse
 
-**Zombies are everywhere.** Only zombies spawn in the overworld, the Nether, and the End. Skeletons, creepers, spiders — all gone. Every hostile mob has been replaced with a zombie variant. Pillager patrols are suppressed.
+**Zombies are everywhere.** By default, only zombies spawn in the overworld, the Nether, and the End. Skeletons, creepers, spiders — all gone unless you toggle `allowOtherHostileMobs` on. Pillager patrols are suppressed by default.
 
 **Sunlight is no longer safe.** Zombies do not burn in daylight. They will chase you across open fields at high noon just as readily as at midnight.
 
-**Torches create safety zones.** Place torches, soul torches, or copper torches to keep zombies from spawning nearby. The protection radius is fully configurable.
+**Torches create safety zones.** Place torches, soul torches, copper torches, or lanterns to keep zombies from spawning nearby. The protection radius is fully configurable.
 
 ---
 
@@ -36,6 +36,8 @@ Zombies aren't just mindless — they're tactical.
 
 **Pile-Up Climbing** — Zombies climb on top of each other to scale walls. They require actual support (ground or another zombie) to climb, creating an organic flesh ramp. Each zombie climbs one step at a time, pressing into the wall with wobbling, desperate movement.
 
+**Crawling & Swimming** — Zombies drop into a crawl to squeeze through 1-block gaps and actively swim across water when chasing a target.
+
 **Sound Tracking** — Opening doors, breaking blocks, eating food — zombies hear it all and pathfind toward the noise. Sneaking silences you.
 
 **Light Attraction** — At night, zombies seek out light sources. Torches attract them from afar while keeping you safe up close.
@@ -58,7 +60,7 @@ Not all zombies are created equal.
 | **Brute** | 3% | Slower but hits harder with Strength I |
 | **Alpha** | 2% | 60 HP, 1.5x scale, better loot |
 
-All variants stack — you can encounter an Alpha Runner or a Brute Exploder.
+Alpha stacks with any variant — you can encounter an Alpha Runner or an Alpha Exploder (Runner, Jumper, Exploder, and Brute are mutually exclusive).
 
 ---
 
@@ -66,9 +68,9 @@ All variants stack — you can encounter an Alpha Runner or a Brute Exploder.
 
 Dead Sun is built for customization. Every single feature can be toggled on or off, and every value is configurable.
 
-**Spawn Settings** — Max zombies, spawn radius, group spawning, baby zombies, dimension caps
+**Spawn Settings** — Max zombies, spawn radius, group spawning, baby zombies, allow other hostile mobs (default off), dimension caps
 
-**Zombie Behavior** — Leap, pile-up, climb speed, wall scan height, minimum group size for pile-up
+**Zombie Behavior** — Leap, pile-up, crawling, swimming, climb speed, wall scan height, minimum group size for pile-up
 
 **Torch Safety** — Protection radius, block light limits
 

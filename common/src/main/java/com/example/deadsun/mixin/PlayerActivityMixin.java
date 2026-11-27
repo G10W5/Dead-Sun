@@ -25,6 +25,7 @@ public abstract class PlayerActivityMixin {
         ServerLevel level = (ServerLevel) player.level();
         if (!SoundTrackingHandler.isFeaturesActive(level)) return;
 
-        SoundTrackingHandler.addSound(level, pos, 80);
+        float strength = player.isCrouching() ? 20f : 80f;
+        SoundTrackingHandler.addSound(level, pos, strength);
     }
 }

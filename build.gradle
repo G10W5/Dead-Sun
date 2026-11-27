@@ -23,7 +23,12 @@ subprojects {
     repositories {
         maven { url "https://maven.architectury.dev/" }
         maven { url "https://maven.neoforged.net/releases/" }
-        maven { url "https://libraries.minecraft.net/" }
+        // Named MavenCentralLWJGL so Architectury Loom skips its exclusiveContent lock on org.lwjgl,
+        // allowing Mojang-hosted LWJGL artifacts (e.g. lwjgl-freetype 3.4.1-mojang-2.15.0.3) to resolve.
+        maven {
+            name = "MavenCentralLWJGL"
+            url = "https://libraries.minecraft.net/"
+        }
         mavenCentral()
     }
 

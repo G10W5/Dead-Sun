@@ -11,10 +11,11 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
+import java.util.WeakHashMap;
 
 public class SoundTrackingHandler {
 
-    private static final Map<ServerLevel, List<SoundMarker>> SOUND_MAP = new HashMap<>();
+    private static final Map<ServerLevel, List<SoundMarker>> SOUND_MAP = new WeakHashMap<>();
 
     public static void addSound(ServerLevel level, BlockPos pos, float strength) {
         if (!ModConfig.isSoundTrackingValue()) return;

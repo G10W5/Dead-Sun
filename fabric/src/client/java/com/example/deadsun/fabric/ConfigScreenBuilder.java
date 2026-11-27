@@ -50,6 +50,9 @@ public class ConfigScreenBuilder {
         spawnSub.add(entry.startBooleanToggle(Component.translatable("config.deadsun.allowBabyZombies"), config.isAllowBabyZombies())
                 .setDefaultValue(true).setSaveConsumer(config::setAllowBabyZombies)
                 .setTooltip(Component.translatable("config.deadsun.allowBabyZombies.tooltip")).build());
+        spawnSub.add(entry.startBooleanToggle(Component.translatable("config.deadsun.allowOtherHostileMobs"), config.isAllowOtherHostileMobs())
+                .setDefaultValue(false).setSaveConsumer(config::setAllowOtherHostileMobs)
+                .setTooltip(Component.translatable("config.deadsun.allowOtherHostileMobs.tooltip")).build());
         general.addEntry(spawnSub.build());
 
         // Dimension Caps

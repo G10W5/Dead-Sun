@@ -34,7 +34,7 @@ public class LightTrackingHandler {
                     player.getX() + range, player.getY() + 32, player.getZ() + range
             );
 
-            List<Zombie> zombies = level.getEntitiesOfClass(Zombie.class, box, e -> true);
+            List<Zombie> zombies = level.getEntitiesOfClass(Zombie.class, box, e -> e.getTarget() == null);
             for (Zombie zombie : zombies) {
                 if (zombie.distanceTo(player) <= 16) continue;
                 if (!zombie.onGround()) continue;
@@ -50,7 +50,8 @@ public class LightTrackingHandler {
     public static void tick(ServerLevel level, Zombie zombie) {
         if (!ModConfig.isLightTrackingValue()) return;
         if (!isFeaturesActive(level)) return;
-        if (isNight(level)) return;
+        if (!isNight(level)) return;
+        if (zombie.getTarget() != null) return;
 
         if (level.getRandom().nextInt(40) != 0) return;
         if (!zombie.onGround()) return;
@@ -72,7 +73,7 @@ public class LightTrackingHandler {
             BlockPos pos = new BlockPos(x, y, z);
             if (!level.isLoaded(pos)) continue;
 
-            float brightness = level.getBrightness(LightLayer.BLOCK, pos);
+            float brightness = level.getBrightness(LightLayer.BLOCK, pos) / 15.0f;
             if (brightness < minBrightness) continue;
 
             zombie.getNavigation().moveTo(x + 0.5, y, z + 0.5, 0.8);

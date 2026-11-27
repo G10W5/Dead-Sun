@@ -23,7 +23,7 @@ public abstract class ServerLevelSoundMixin {
                                        CallbackInfo ci) {
         ServerLevel self = (ServerLevel) (Object) this;
         if (!SoundTrackingHandler.isFeaturesActive(self)) return;
-        if (source == SoundSource.MUSIC || source == SoundSource.RECORDS) return;
+        if (deadsun$shouldIgnoreSource(source)) return;
 
         boolean isPlayer = entity instanceof ServerPlayer;
         float strength = volume * 40;
@@ -42,7 +42,7 @@ public abstract class ServerLevelSoundMixin {
                                        CallbackInfo ci) {
         ServerLevel self = (ServerLevel) (Object) this;
         if (!SoundTrackingHandler.isFeaturesActive(self)) return;
-        if (source == SoundSource.MUSIC || source == SoundSource.RECORDS) return;
+        if (deadsun$shouldIgnoreSource(source)) return;
 
         boolean isPlayer = emitter instanceof ServerPlayer;
         float strength = volume * 40;
@@ -52,5 +52,14 @@ public abstract class ServerLevelSoundMixin {
 
         BlockPos pos = entity != null ? entity.blockPosition() : BlockPos.ZERO;
         SoundTrackingHandler.addSound(self, pos, strength);
+    }
+
+    private static boolean deadsun$shouldIgnoreSource(SoundSource source) {
+        return source == SoundSource.MUSIC
+                || source == SoundSource.RECORDS
+                || source == SoundSource.AMBIENT
+                || source == SoundSource.WEATHER
+                || source == SoundSource.HOSTILE
+                || source == SoundSource.MASTER;
     }
 }

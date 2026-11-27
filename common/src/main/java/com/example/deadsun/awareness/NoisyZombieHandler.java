@@ -24,11 +24,14 @@ public class NoisyZombieHandler {
         long now = level.getGameTime();
         int cooldown = ModConfig.getNoisyZombieCooldownValue();
 
+        if (LAST_CALL_TIME.size() > 128) {
+            LAST_CALL_TIME.entrySet().removeIf(e -> now - e.getValue() >= cooldown || now < e.getValue());
+        }
+
         Long lastCall = LAST_CALL_TIME.get(entityId);
         if (lastCall != null && now - lastCall < cooldown) return;
 
-        ServerPlayer nearest = (ServerPlayer) level.getNearestPlayer(zombie, 12.0);
-        if (nearest == null) return;
+        if (!(level.getNearestPlayer(zombie, 12.0) instanceof ServerPlayer nearest)) return;
         if (nearest.isCreative() || nearest.isSpectator()) return;
 
         if (nearest.isCrouching() && !zombie.hasLineOfSight(nearest)) return;

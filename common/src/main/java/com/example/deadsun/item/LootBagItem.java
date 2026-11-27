@@ -30,10 +30,14 @@ public class LootBagItem extends Item {
 
             MutableComponent name = Component.literal(reward.getHoverName().getString())
                     .withStyle(ChatFormatting.GREEN);
-            player.sendOverlayMessage(
-                    Component.literal("You found ").append(name).append("!"));
+            MutableComponent msg = reward.getCount() > 1
+                    ? Component.literal("You found " + reward.getCount() + "x ").append(name).append("!")
+                    : Component.literal("You found ").append(name).append("!");
+            player.sendOverlayMessage(msg);
 
-            player.getInventory().add(reward);
+            if (!player.getInventory().add(reward)) {
+                player.drop(reward, false);
+            }
             stack.shrink(1);
 
             level.playSound(null,
