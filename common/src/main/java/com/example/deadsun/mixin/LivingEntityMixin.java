@@ -9,6 +9,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Pose;
+import net.minecraft.world.entity.monster.zombie.Drowned;
 import net.minecraft.world.entity.monster.zombie.Zombie;
 import net.minecraft.world.item.Items;
 import org.spongepowered.asm.mixin.Mixin;
@@ -22,8 +23,8 @@ public abstract class LivingEntityMixin {
 
     @Inject(method = "getDefaultDimensions", at = @At("HEAD"), cancellable = true)
     private void deadsun$crawlDimensions(Pose pose, CallbackInfoReturnable<EntityDimensions> cir) {
-        if ((Object) this instanceof Zombie && pose == Pose.SWIMMING) {
-            cir.setReturnValue(EntityDimensions.scalable(0.6f, 0.6f).withEyeHeight(0.4f));
+        if ((Object) this instanceof Zombie z && !(z instanceof Drowned && z.isInWater()) && pose == Pose.SWIMMING) {
+            cir.setReturnValue(EntityDimensions.scalable(0.8f, 0.8f).withEyeHeight(0.45f));
         }
     }
 

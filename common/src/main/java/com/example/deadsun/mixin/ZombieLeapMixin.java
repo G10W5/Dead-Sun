@@ -16,6 +16,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.Pose;
+import net.minecraft.world.entity.monster.zombie.Drowned;
 import net.minecraft.world.entity.monster.zombie.Zombie;
 import net.minecraft.world.level.pathfinder.Path;
 import net.minecraft.world.phys.AABB;
@@ -402,6 +403,7 @@ public abstract class ZombieLeapMixin {
 
     @Unique
     private void deadsun$trySwim(Zombie self, ServerLevel level) {
+        if (self instanceof Drowned) return;
         if (!ModConfig.isZombieSwimmingValue()) return;
         if (deadsun$isClimbing) return;
 
