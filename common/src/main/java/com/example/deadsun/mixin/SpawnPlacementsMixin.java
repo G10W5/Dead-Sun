@@ -3,10 +3,9 @@ package com.example.deadsun.mixin;
 import com.example.deadsun.config.ModConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EntityTypeIds;
 import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.Block;
@@ -20,15 +19,15 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(SpawnPlacements.class)
 public abstract class SpawnPlacementsMixin {
 
-    private static EntityType<?> deadsun$entity(ResourceKey<EntityType<?>> key) {
-        return BuiltInRegistries.ENTITY_TYPE.getValue(key.identifier());
+    private static EntityType<?> deadsun$entity(String path) {
+        return BuiltInRegistries.ENTITY_TYPE.getValue(Identifier.withDefaultNamespace(path));
     }
 
     private static boolean deadsun$isZombieVariant(EntityType<?> type) {
-        return type == deadsun$entity(EntityTypeIds.ZOMBIE)
-                || type == deadsun$entity(EntityTypeIds.HUSK)
-                || type == deadsun$entity(EntityTypeIds.DROWNED)
-                || type == deadsun$entity(EntityTypeIds.ZOMBIE_VILLAGER);
+        return type == deadsun$entity("zombie")
+                || type == deadsun$entity("husk")
+                || type == deadsun$entity("drowned")
+                || type == deadsun$entity("zombie_villager");
     }
 
     private static boolean deadsun$isNearbyTorch(ServerLevelAccessor level, BlockPos pos) {

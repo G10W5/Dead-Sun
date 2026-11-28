@@ -13,6 +13,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.monster.zombie.Zombie;
@@ -24,10 +25,32 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+import java.lang.reflect.Method;
 import java.util.List;
 
 @Mixin(Zombie.class)
 public abstract class ZombieLeapMixin {
+
+    @Unique
+    private static final Method DEADSUN_SWING_METHOD = deadsun$findSwingMethod();
+
+    @Unique
+    private static Method deadsun$findSwingMethod() {
+        try {
+            return LivingEntity.class.getMethod("swing", InteractionHand.class);
+        } catch (NoSuchMethodException e) {
+            return null;
+        }
+    }
+
+    @Unique
+    private static void deadsun$swingMainHand(Zombie self) {
+        if (DEADSUN_SWING_METHOD == null) return;
+        try {
+            DEADSUN_SWING_METHOD.invoke(self, InteractionHand.MAIN_HAND);
+        } catch (ReflectiveOperationException ignored) {
+        }
+    }
 
     @Unique private int deadsun$leapCooldown = 0;
     @Unique private int deadsun$pileUpCooldown = 0;
@@ -91,7 +114,7 @@ public abstract class ZombieLeapMixin {
         }
 
         self.setDeltaMovement(dir.x * strength, height, dir.z * strength);
-        self.hurtMarked = true;
+        self.needsSync = true;
         deadsun$leapCooldown = ModConfig.getLeapCooldownValue();
     }
 
@@ -165,7 +188,7 @@ public abstract class ZombieLeapMixin {
         deadsun$crestDirZ = horizDir.z;
 
         self.setNoGravity(true);
-        self.hurtMarked = true;
+        self.needsSync = true;
 
         deadsun$pileUpCooldown = 8 + self.getRandom().nextInt(12);
     }
@@ -184,7 +207,7 @@ public abstract class ZombieLeapMixin {
         }
 
         if (self.tickCount % 8 == 0) {
-            self.swing(InteractionHand.MAIN_HAND);
+            deadsun$swingMainHand(self);
             level.playSound(null, self.blockPosition(), SoundEvents.ZOMBIE_STEP,
                     SoundSource.HOSTILE, 0.4f, 0.7f + self.getRandom().nextFloat() * 0.5f);
         }

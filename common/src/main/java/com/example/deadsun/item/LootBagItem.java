@@ -36,7 +36,7 @@ public class LootBagItem extends Item {
             player.sendOverlayMessage(msg);
 
             if (!player.getInventory().add(reward)) {
-                player.drop(reward, false);
+                player.spawnAtLocation(serverLevel, reward);
             }
             stack.shrink(1);
 

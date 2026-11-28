@@ -145,7 +145,7 @@ public class ZombieVariantHandler {
                         zombie.getDeltaMovement().z()
                 );
                 zombie.fallDistance = 0;
-                zombie.hurtMarked = true;
+                zombie.needsSync = true;
                 level.sendParticles(ParticleTypes.CLOUD,
                         zombie.getX(), zombie.getY(), zombie.getZ(),
                         5, 0.4, 0.2, 0.4, 0.02);

@@ -93,7 +93,7 @@ Dead Sun is built for customization. Every single feature can be toggled on or o
 ## Technical Details
 
 - **Platform:** Fabric + NeoForge (single universal JAR)
-- **Minecraft Version:** 26.2
+- **Minecraft Version:** 26.1.2 – 26.3
 - **Mod Loader:** Architectury (cross-loader)
 - **Config:** JSON config file + in-game config screen via Cloth Config / Mod Menu
 - **Performance:** Lightweight tick-based systems, no entity registration, minimal overhead
@@ -103,7 +103,7 @@ Dead Sun is built for customization. Every single feature can be toggled on or o
 
 ## Installation
 
-1. Install Fabric or NeoForge for Minecraft 26.2
+1. Install Fabric or NeoForge for Minecraft 26.1.2 – 26.3
 2. Place the universal JAR into your `mods` folder
 3. Optionally install Mod Menu + Cloth Config for the in-game settings screen
 

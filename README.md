@@ -1,6 +1,6 @@
 # Dead Sun
 
-A hardcore zombie apocalypse mod for Minecraft 26.2. The sun no longer protects you — zombies spawn in broad daylight, torches are your only refuge, and every dimension has fallen.
+A hardcore zombie apocalypse mod for Minecraft 26.1.2 – 26.3. The sun no longer protects you — zombies spawn in broad daylight, torches are your only refuge, and every dimension has fallen.
 
 ## What Changes
 
@@ -131,15 +131,15 @@ The mod ships with a JSON config at `config/deadsun.json`. All values can be cha
 
 ## Installation
 
-1. Install [Fabric](https://fabricmc.net/) or [NeoForge](https://neoforged.net/) for Minecraft 26.2
+1. Install [Fabric](https://fabricmc.net/) or [NeoForge](https://neoforged.net/) for Minecraft 26.1.2 – 26.3
 2. Place the universal JAR (`DeadSun-1.3.1-universal.jar`) into your `mods` folder
 3. Optionally install [Mod Menu](https://modrinth.com/mod/modmenu) and [Cloth Config](https://modrinth.com/mod/cloth-config) for the in-game settings screen
 
-The same JAR works on both Fabric and NeoForge.
+The same JAR works on both Fabric and NeoForge across Minecraft 26.1.2, 26.2, and 26.3.
 
 ## Compatibility
 
-This mod replaces the natural spawning system via mixins. Other mods that modify mob spawning may conflict. Tested on Minecraft 26.2 with Fabric and NeoForge.
+This mod replaces the natural spawning system via mixins. Other mods that modify mob spawning may conflict. Targets Minecraft 26.1.2 – 26.3 on Fabric and NeoForge.
 
 ## Building from Source
 
