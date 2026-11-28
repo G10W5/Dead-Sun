@@ -60,7 +60,7 @@ public class ZombieSpawnHandler {
 
             int nearbyZombies = countNearbyZombies(level, player);
             int cap = Math.min(spawnDensity, maxDimension);
-            int maxPerTick = ModConfig.isGroupSpawningValue() ? Math.max(5, ModConfig.getMaxGroupSizeValue()) : 5;
+            int maxPerTick = ModConfig.isGroupSpawningValue() ? Math.min(Math.max(1, ModConfig.getMaxGroupSizeValue()), 6) : 2;
             int toSpawn = Math.min(cap - nearbyZombies, maxPerTick);
             if (toSpawn <= 0) continue;
 
@@ -137,16 +137,19 @@ public class ZombieSpawnHandler {
         spawnZombie(level, center);
 
         for (int i = 1; i < groupSize; i++) {
-            double offX = (level.getRandom().nextDouble() - 0.5) * 4.0;
-            double offZ = (level.getRandom().nextDouble() - 0.5) * 4.0;
-            int gx = center.getX() + (int) offX;
-            int gz = center.getZ() + (int) offZ;
+            double offX = (level.getRandom().nextDouble() - 0.5) * 10.0;
+            double offZ = (level.getRandom().nextDouble() - 0.5) * 10.0;
+            int gx = center.getX() + (int) Math.round(offX);
+            int gz = center.getZ() + (int) Math.round(offZ);
 
             int groundY = findGroundY(level, gx, gz, center.getY(), isNether);
             if (groundY == NOT_FOUND) continue;
 
             BlockPos gpos = new BlockPos(gx, groundY + 1, gz);
-            if (isValidSpawnPos(level, gpos) && checkBlockLight(level, gpos) && !isNearbyTorch(level, gpos)) {
+            if (isValidSpawnPos(level, gpos)
+                    && !isTooCloseToAnyPlayer(level, gpos, minDist)
+                    && checkBlockLight(level, gpos)
+                    && !isNearbyTorch(level, gpos)) {
                 spawnZombie(level, gpos);
             }
         }
@@ -187,12 +190,37 @@ public class ZombieSpawnHandler {
                     || !at.getFluidState().isEmpty()) {
                 continue;
             }
+            if (isTooCloseToAnyPlayer(level, pos, minDist)) continue;
+            if (isAreaCrowded(level, pos)) continue;
             if (!checkBlockLight(level, pos)) continue;
             if (!isNether && isNearbyTorch(level, pos)) continue;
 
             return pos;
         }
         return null;
+    }
+
+    private static boolean isTooCloseToAnyPlayer(ServerLevel level, BlockPos pos, int minDist) {
+        double minDistSq = (double) minDist * minDist;
+        double px = pos.getX() + 0.5;
+        double pz = pos.getZ() + 0.5;
+        for (ServerPlayer player : level.players()) {
+            if (player.isSpectator()) continue;
+            double dx = player.getX() - px;
+            double dz = player.getZ() - pz;
+            if (dx * dx + dz * dz < minDistSq) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static boolean isAreaCrowded(ServerLevel level, BlockPos pos) {
+        AABB box = new AABB(
+                pos.getX() - 12, pos.getY() - 6, pos.getZ() - 12,
+                pos.getX() + 12, pos.getY() + 6, pos.getZ() + 12
+        );
+        return level.getEntitiesOfClass(Zombie.class, box, e -> true).size() >= 3;
     }
 
     private static int findSurfaceGroundY(ServerLevel level, int x, int z) {

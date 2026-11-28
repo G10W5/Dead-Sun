@@ -16,11 +16,11 @@ public class ModConfig {
     private int torchRadius = 8;
     private float lootBagDropChance = 0.25f;
     private float enderPearlDropChance = 0.02f;
-    private int spawnDensity = 50;
+    private int spawnDensity = 30;
     private float enderPearlChance = 0.30f;
     private int spawnRadius = 128;
     private int minSpawnDistance = 48;
-    private int ticksBetweenSpawns = 20;
+    private int ticksBetweenSpawns = 80;
     private int maxBlockLight = -1;
     private boolean requireOpenSky = false;
     private boolean zombieLeap = true;
@@ -29,19 +29,19 @@ public class ModConfig {
     private boolean zombieSwimming = true;
     private float leapStrength = 0.6f;
     private float leapHeight = 0.4f;
-    private int leapCooldown = 120;
+    private int leapCooldown = 140;
     private int pileUpMinGroupSize = 3;
     private float climbSpeedMin = 0.12f;
     private float climbSpeedMax = 0.22f;
     private float climbStepMin = 1.6f;
     private float climbStepMax = 2.1f;
     private int maxWallScan = 8;
-    private int maxZombiesOverworld = 20;
-    private int maxZombiesEnd = 150;
-    private int maxZombiesNether = 70;
+    private int maxZombiesOverworld = 24;
+    private int maxZombiesEnd = 100;
+    private int maxZombiesNether = 50;
     private boolean groupSpawning = true;
-    private int minGroupSize = 3;
-    private int maxGroupSize = 8;
+    private int minGroupSize = 2;
+    private int maxGroupSize = 4;
     private boolean allowBabyZombies = true;
     private boolean allowOtherHostileMobs = false;
 
@@ -66,26 +66,26 @@ public class ModConfig {
     // --- New fields: Noisy Zombies ---
     private boolean noisyZombies = true;
     private int noisyZombieRange = 24;
-    private int noisyZombieCooldown = 200;
+    private int noisyZombieCooldown = 300;
 
     // --- New fields: Alpha Zombies ---
     private boolean alphaZombies = true;
-    private float alphaSpawnChance = 0.02f;
+    private float alphaSpawnChance = 0.015f;
     private int alphaHealth = 60;
     private float alphaScale = 1.5f;
     private float alphaAttackDamage = 5.0f;
 
     // --- New fields: Zombie Variants ---
     private boolean zombieVariants = true;
-    private float runnerChance = 0.05f;
-    private float runnerSpeedBoost = 1.0f;
-    private float jumperChance = 0.03f;
+    private float runnerChance = 0.04f;
+    private float runnerSpeedBoost = 0.45f;
+    private float jumperChance = 0.025f;
     private float jumperLeapBoost = 0.5f;
-    private float exploderChance = 0.02f;
-    private float bruteChance = 0.03f;
+    private float exploderChance = 0.015f;
+    private float bruteChance = 0.025f;
     private float bruteSpeedMultiplier = 0.6f;
     private int bruteStrengthLevel = 1;
-    private int exploderFuseTime = 40;
+    private int exploderFuseTime = 50;
     private float exploderExplosionRadius = 3.0f;
     private boolean exploderDestroysBlocks = false;
 

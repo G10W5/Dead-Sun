@@ -34,7 +34,7 @@ public class NoisyZombieHandler {
         if (!(level.getNearestPlayer(zombie, 12.0) instanceof ServerPlayer nearest)) return;
         if (nearest.isCreative() || nearest.isSpectator()) return;
 
-        if (nearest.isCrouching() && !zombie.hasLineOfSight(nearest)) return;
+        if (!zombie.hasLineOfSight(nearest)) return;
 
         LAST_CALL_TIME.put(entityId, now);
 
@@ -49,13 +49,16 @@ public class NoisyZombieHandler {
         List<Zombie> others = level.getEntitiesOfClass(Zombie.class, box,
                 e -> e != zombie && e.getTarget() == null);
 
+        int alerted = 0;
         for (Zombie other : others) {
+            if (alerted >= 6) break;
             other.getNavigation().moveTo(
                     zombie.getX() + (other.getRandom().nextDouble() - 0.5) * 4,
                     zombie.getY(),
                     zombie.getZ() + (other.getRandom().nextDouble() - 0.5) * 4,
                     0.8
             );
+            alerted++;
         }
     }
 

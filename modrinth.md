@@ -54,11 +54,11 @@ Not all zombies are created equal.
 
 | Variant | Chance | Behavior |
 |---------|--------|----------|
-| **Runner** | 5% | 100% faster movement speed |
-| **Jumper** | 3% | Leaps toward players, enhanced jump range |
-| **Exploder** | 2% | Holds TNT, 2-second fuse, explodes like a creeper |
-| **Brute** | 3% | Slower but hits harder with Strength I |
-| **Alpha** | 2% | 60 HP, 1.5x scale, better loot |
+| **Runner** | 4% | 45% faster movement speed |
+| **Jumper** | 2.5% | Leaps toward players, enhanced jump range |
+| **Exploder** | 1.5% | Holds TNT, 2.5-second fuse, explodes like a creeper |
+| **Brute** | 2.5% | Slower but hits harder with Strength I |
+| **Alpha** | 1.5% | 60 HP, 1.5x scale, better loot |
 
 Alpha stacks with any variant — you can encounter an Alpha Runner or an Alpha Exploder (Runner, Jumper, Exploder, and Brute are mutually exclusive).
 

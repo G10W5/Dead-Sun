@@ -24,16 +24,16 @@ public class ConfigScreenBuilder {
         // Spawn Settings
         SubCategoryBuilder spawnSub = entry.startSubCategory(Component.translatable("config.deadsun.subcat.spawn"));
         spawnSub.add(entry.startIntSlider(Component.translatable("config.deadsun.spawnDensity"), config.getSpawnDensity(), 10, 150)
-                .setDefaultValue(50).setSaveConsumer(config::setSpawnDensity)
+                .setDefaultValue(30).setSaveConsumer(config::setSpawnDensity)
                 .setTooltip(Component.translatable("config.deadsun.spawnDensity.tooltip")).build());
         spawnSub.add(entry.startIntSlider(Component.translatable("config.deadsun.spawnRadius"), config.getSpawnRadius(), 16, 128)
                 .setDefaultValue(128).setSaveConsumer(config::setSpawnRadius)
                 .setTooltip(Component.translatable("config.deadsun.spawnRadius.tooltip")).build());
-        spawnSub.add(entry.startIntSlider(Component.translatable("config.deadsun.minSpawnDistance"), config.getMinSpawnDistance(), 16, 64)
+        spawnSub.add(entry.startIntSlider(Component.translatable("config.deadsun.minSpawnDistance"), config.getMinSpawnDistance(), 24, 96)
                 .setDefaultValue(48).setSaveConsumer(config::setMinSpawnDistance)
                 .setTooltip(Component.translatable("config.deadsun.minSpawnDistance.tooltip")).build());
-        spawnSub.add(entry.startIntSlider(Component.translatable("config.deadsun.ticksBetweenSpawns"), config.getTicksBetweenSpawns(), 1, 40)
-                .setDefaultValue(20).setSaveConsumer(config::setTicksBetweenSpawns)
+        spawnSub.add(entry.startIntSlider(Component.translatable("config.deadsun.ticksBetweenSpawns"), config.getTicksBetweenSpawns(), 10, 200)
+                .setDefaultValue(80).setSaveConsumer(config::setTicksBetweenSpawns)
                 .setTooltip(Component.translatable("config.deadsun.ticksBetweenSpawns.tooltip")).build());
         spawnSub.add(entry.startIntSlider(Component.translatable("config.deadsun.maxBlockLight"), config.getMaxBlockLight(), -1, 15)
                 .setDefaultValue(-1).setSaveConsumer(config::setMaxBlockLight)
@@ -41,11 +41,11 @@ public class ConfigScreenBuilder {
         spawnSub.add(entry.startBooleanToggle(Component.translatable("config.deadsun.groupSpawning"), config.isGroupSpawning())
                 .setDefaultValue(true).setSaveConsumer(config::setGroupSpawning)
                 .setTooltip(Component.translatable("config.deadsun.groupSpawning.tooltip")).build());
-        spawnSub.add(entry.startIntSlider(Component.translatable("config.deadsun.minGroupSize"), config.getMinGroupSize(), 2, 6)
-                .setDefaultValue(3).setSaveConsumer(config::setMinGroupSize)
+        spawnSub.add(entry.startIntSlider(Component.translatable("config.deadsun.minGroupSize"), config.getMinGroupSize(), 1, 6)
+                .setDefaultValue(2).setSaveConsumer(config::setMinGroupSize)
                 .setTooltip(Component.translatable("config.deadsun.minGroupSize.tooltip")).build());
-        spawnSub.add(entry.startIntSlider(Component.translatable("config.deadsun.maxGroupSize"), config.getMaxGroupSize(), 4, 16)
-                .setDefaultValue(8).setSaveConsumer(config::setMaxGroupSize)
+        spawnSub.add(entry.startIntSlider(Component.translatable("config.deadsun.maxGroupSize"), config.getMaxGroupSize(), 2, 16)
+                .setDefaultValue(4).setSaveConsumer(config::setMaxGroupSize)
                 .setTooltip(Component.translatable("config.deadsun.maxGroupSize.tooltip")).build());
         spawnSub.add(entry.startBooleanToggle(Component.translatable("config.deadsun.allowBabyZombies"), config.isAllowBabyZombies())
                 .setDefaultValue(true).setSaveConsumer(config::setAllowBabyZombies)
@@ -58,13 +58,13 @@ public class ConfigScreenBuilder {
         // Dimension Caps
         SubCategoryBuilder dimSub = entry.startSubCategory(Component.translatable("config.deadsun.subcat.dimensions"));
         dimSub.add(entry.startIntSlider(Component.translatable("config.deadsun.maxZombiesOverworld"), config.getMaxZombiesOverworld(), 10, 200)
-                .setDefaultValue(20).setSaveConsumer(config::setMaxZombiesOverworld)
+                .setDefaultValue(24).setSaveConsumer(config::setMaxZombiesOverworld)
                 .setTooltip(Component.translatable("config.deadsun.maxZombiesOverworld.tooltip")).build());
         dimSub.add(entry.startIntSlider(Component.translatable("config.deadsun.maxZombiesEnd"), config.getMaxZombiesEnd(), 10, 300)
-                .setDefaultValue(150).setSaveConsumer(config::setMaxZombiesEnd)
+                .setDefaultValue(100).setSaveConsumer(config::setMaxZombiesEnd)
                 .setTooltip(Component.translatable("config.deadsun.maxZombiesEnd.tooltip")).build());
         dimSub.add(entry.startIntSlider(Component.translatable("config.deadsun.maxZombiesNether"), config.getMaxZombiesNether(), 10, 200)
-                .setDefaultValue(70).setSaveConsumer(config::setMaxZombiesNether)
+                .setDefaultValue(50).setSaveConsumer(config::setMaxZombiesNether)
                 .setTooltip(Component.translatable("config.deadsun.maxZombiesNether.tooltip")).build());
         general.addEntry(dimSub.build());
 
@@ -102,7 +102,7 @@ public class ConfigScreenBuilder {
                 .setDefaultValue(0.4f).setMin(0.1f).setMax(2.0f).setSaveConsumer(config::setLeapHeight)
                 .setTooltip(Component.translatable("config.deadsun.leapHeight.tooltip")).build());
         behavSub.add(entry.startIntSlider(Component.translatable("config.deadsun.leapCooldown"), config.getLeapCooldown(), 20, 400)
-                .setDefaultValue(120).setSaveConsumer(config::setLeapCooldown)
+                .setDefaultValue(140).setSaveConsumer(config::setLeapCooldown)
                 .setTooltip(Component.translatable("config.deadsun.leapCooldown.tooltip")).build());
         behavSub.add(entry.startIntSlider(Component.translatable("config.deadsun.pileUpMinGroupSize"), config.getPileUpMinGroupSize(), 2, 8)
                 .setDefaultValue(3).setSaveConsumer(config::setPileUpMinGroupSize)
@@ -185,8 +185,8 @@ public class ConfigScreenBuilder {
         noisySub.add(entry.startIntSlider(Component.translatable("config.deadsun.noisyZombieRange"), config.getNoisyZombieRange(), 8, 64)
                 .setDefaultValue(24).setSaveConsumer(config::setNoisyZombieRange)
                 .setTooltip(Component.translatable("config.deadsun.noisyZombieRange.tooltip")).build());
-        noisySub.add(entry.startIntSlider(Component.translatable("config.deadsun.noisyZombieCooldown"), config.getNoisyZombieCooldown(), 40, 400)
-                .setDefaultValue(200).setSaveConsumer(config::setNoisyZombieCooldown)
+        noisySub.add(entry.startIntSlider(Component.translatable("config.deadsun.noisyZombieCooldown"), config.getNoisyZombieCooldown(), 40, 600)
+                .setDefaultValue(300).setSaveConsumer(config::setNoisyZombieCooldown)
                 .setTooltip(Component.translatable("config.deadsun.noisyZombieCooldown.tooltip")).build());
         general.addEntry(noisySub.build());
 
@@ -196,7 +196,7 @@ public class ConfigScreenBuilder {
                 .setDefaultValue(true).setSaveConsumer(config::setAlphaZombies)
                 .setTooltip(Component.translatable("config.deadsun.alphaZombies.tooltip")).build());
         alphaSub.add(entry.startFloatField(Component.translatable("config.deadsun.alphaSpawnChance"), config.getAlphaSpawnChance())
-                .setDefaultValue(0.02f).setMin(0.0f).setMax(0.1f).setSaveConsumer(config::setAlphaSpawnChance)
+                .setDefaultValue(0.015f).setMin(0.0f).setMax(0.1f).setSaveConsumer(config::setAlphaSpawnChance)
                 .setTooltip(Component.translatable("config.deadsun.alphaSpawnChance.tooltip")).build());
         alphaSub.add(entry.startIntSlider(Component.translatable("config.deadsun.alphaHealth"), config.getAlphaHealth(), 20, 200)
                 .setDefaultValue(60).setSaveConsumer(config::setAlphaHealth)
@@ -215,22 +215,22 @@ public class ConfigScreenBuilder {
                 .setDefaultValue(true).setSaveConsumer(config::setZombieVariants)
                 .setTooltip(Component.translatable("config.deadsun.zombieVariants.tooltip")).build());
         variantSub.add(entry.startFloatField(Component.translatable("config.deadsun.runnerChance"), config.getRunnerChance())
-                .setDefaultValue(0.05f).setMin(0.0f).setMax(0.5f).setSaveConsumer(config::setRunnerChance)
+                .setDefaultValue(0.04f).setMin(0.0f).setMax(0.5f).setSaveConsumer(config::setRunnerChance)
                 .setTooltip(Component.translatable("config.deadsun.runnerChance.tooltip")).build());
         variantSub.add(entry.startFloatField(Component.translatable("config.deadsun.runnerSpeedBoost"), config.getRunnerSpeedBoost())
-                .setDefaultValue(1.0f).setMin(0.1f).setMax(3.0f).setSaveConsumer(config::setRunnerSpeedBoost)
+                .setDefaultValue(0.45f).setMin(0.1f).setMax(3.0f).setSaveConsumer(config::setRunnerSpeedBoost)
                 .setTooltip(Component.translatable("config.deadsun.runnerSpeedBoost.tooltip")).build());
         variantSub.add(entry.startFloatField(Component.translatable("config.deadsun.jumperChance"), config.getJumperChance())
-                .setDefaultValue(0.03f).setMin(0.0f).setMax(0.5f).setSaveConsumer(config::setJumperChance)
+                .setDefaultValue(0.025f).setMin(0.0f).setMax(0.5f).setSaveConsumer(config::setJumperChance)
                 .setTooltip(Component.translatable("config.deadsun.jumperChance.tooltip")).build());
         variantSub.add(entry.startFloatField(Component.translatable("config.deadsun.jumperLeapBoost"), config.getJumperLeapBoost())
                 .setDefaultValue(0.5f).setMin(0.1f).setMax(2.0f).setSaveConsumer(config::setJumperLeapBoost)
                 .setTooltip(Component.translatable("config.deadsun.jumperLeapBoost.tooltip")).build());
         variantSub.add(entry.startFloatField(Component.translatable("config.deadsun.exploderChance"), config.getExploderChance())
-                .setDefaultValue(0.02f).setMin(0.0f).setMax(0.5f).setSaveConsumer(config::setExploderChance)
+                .setDefaultValue(0.015f).setMin(0.0f).setMax(0.5f).setSaveConsumer(config::setExploderChance)
                 .setTooltip(Component.translatable("config.deadsun.exploderChance.tooltip")).build());
-        variantSub.add(entry.startIntSlider(Component.translatable("config.deadsun.exploderFuseTime"), config.getExploderFuseTime(), 20, 80)
-                .setDefaultValue(40).setSaveConsumer(config::setExploderFuseTime)
+        variantSub.add(entry.startIntSlider(Component.translatable("config.deadsun.exploderFuseTime"), config.getExploderFuseTime(), 20, 100)
+                .setDefaultValue(50).setSaveConsumer(config::setExploderFuseTime)
                 .setTooltip(Component.translatable("config.deadsun.exploderFuseTime.tooltip")).build());
         variantSub.add(entry.startFloatField(Component.translatable("config.deadsun.exploderExplosionRadius"), config.getExploderExplosionRadius())
                 .setDefaultValue(3.0f).setMin(1.0f).setMax(8.0f).setSaveConsumer(config::setExploderExplosionRadius)
@@ -239,7 +239,7 @@ public class ConfigScreenBuilder {
                 .setDefaultValue(false).setSaveConsumer(config::setExploderDestroysBlocks)
                 .setTooltip(Component.translatable("config.deadsun.exploderDestroysBlocks.tooltip")).build());
         variantSub.add(entry.startFloatField(Component.translatable("config.deadsun.bruteChance"), config.getBruteChance())
-                .setDefaultValue(0.03f).setMin(0.0f).setMax(0.5f).setSaveConsumer(config::setBruteChance)
+                .setDefaultValue(0.025f).setMin(0.0f).setMax(0.5f).setSaveConsumer(config::setBruteChance)
                 .setTooltip(Component.translatable("config.deadsun.bruteChance.tooltip")).build());
         variantSub.add(entry.startFloatField(Component.translatable("config.deadsun.bruteSpeedMultiplier"), config.getBruteSpeedMultiplier())
                 .setDefaultValue(0.6f).setMin(0.1f).setMax(1.0f).setSaveConsumer(config::setBruteSpeedMultiplier)

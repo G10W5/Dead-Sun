@@ -98,10 +98,11 @@ public abstract class ZombieLeapMixin {
         net.minecraft.world.entity.player.Player nearest = level.getNearestPlayer(self, 8.0);
         if (!(nearest instanceof ServerPlayer target)) return;
         if (target.isCreative() || target.isSpectator()) return;
-        if (target.isCrouching() && !self.hasLineOfSight(target)) return;
+        if (!self.hasLineOfSight(target)) return;
 
         double dist = self.distanceTo(target);
         if (dist > 4.0 || dist < 1.5) return;
+        if (self.getRandom().nextInt(4) != 0) return;
 
         Vec3 dir = target.position().subtract(self.position()).normalize();
         float strength = ModConfig.getLeapStrengthValue();
@@ -115,7 +116,7 @@ public abstract class ZombieLeapMixin {
 
         self.setDeltaMovement(dir.x * strength, height, dir.z * strength);
         self.needsSync = true;
-        deadsun$leapCooldown = ModConfig.getLeapCooldownValue();
+        deadsun$leapCooldown = ModConfig.getLeapCooldownValue() + self.getRandom().nextInt(40);
     }
 
     @Unique

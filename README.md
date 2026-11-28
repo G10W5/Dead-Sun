@@ -10,7 +10,7 @@ A hardcore zombie apocalypse mod for Minecraft 26.1.2 – 26.3. The sun no longe
 
 **Torches create safety zones.** Place torches, soul torches, copper torches, or lanterns to keep zombies from spawning nearby. The protection radius is configurable (default 8 blocks).
 
-**Zombies spawn in groups.** In the overworld, zombies spawn in configurable groups (default 3-8), creating natural-looking patrols. In the Nether and End, they spawn individually.
+**Zombies spawn in groups.** In the overworld, zombies spawn in configurable patrols (default 2-4), spread out naturally instead of clumping together. In the Nether and End, they spawn individually.
 
 **Zombies are smart.** When a zombie is blocked by a wall while chasing you, it will climb on top of other zombies to reach you. Zombies also crawl through 1-block gaps, swim through water toward targets, leap when close, and flank players in coordinated groups. Sneaking behind zombies avoids detection.
 
@@ -46,14 +46,14 @@ The mod ships with a JSON config at `config/deadsun.json`. All values can be cha
 
 | Setting | Default | Description |
 |---|---|---|
-| `spawnDensity` | 50 | Max zombies per player before spawning stops (10-150) |
+| `spawnDensity` | 30 | Max zombies per player before spawning stops (10-150) |
 | `spawnRadius` | 128 | Max distance from player for zombie spawns (16-128) |
-| `minSpawnDistance` | 48 | Min distance from player for zombie spawns (16-64) |
-| `ticksBetweenSpawns` | 20 | How often the game tries to spawn zombies (20 = 1 second) |
+| `minSpawnDistance` | 48 | Min distance from player for zombie spawns (24-96) |
+| `ticksBetweenSpawns` | 80 | How often the game tries to spawn zombies (20 = 1 second) |
 | `maxBlockLight` | -1 | Max block light for spawning (-1 = ignore light) |
 | `groupSpawning` | true | Zombies spawn in groups (overworld only) |
-| `minGroupSize` | 3 | Min zombies per group |
-| `maxGroupSize` | 8 | Max zombies per group |
+| `minGroupSize` | 2 | Min zombies per group |
+| `maxGroupSize` | 4 | Max zombies per group |
 | `allowBabyZombies` | true | Allow baby zombies to spawn |
 | `allowOtherHostileMobs` | false | Allow vanilla and modded hostile mobs (and pillager patrols) to spawn alongside Dead Sun zombies |
 
@@ -61,9 +61,9 @@ The mod ships with a JSON config at `config/deadsun.json`. All values can be cha
 
 | Setting | Default | Description |
 |---|---|---|
-| `maxZombiesOverworld` | 20 | Max total zombies in the overworld (10-200) |
-| `maxZombiesEnd` | 150 | Max total zombies in the End (10-300) |
-| `maxZombiesNether` | 70 | Max total zombies in the Nether (10-200) |
+| `maxZombiesOverworld` | 24 | Max total zombies in the overworld (10-200) |
+| `maxZombiesEnd` | 100 | Max total zombies in the End (10-300) |
+| `maxZombiesNether` | 50 | Max total zombies in the Nether (10-200) |
 
 ### Loot
 
@@ -83,7 +83,7 @@ The mod ships with a JSON config at `config/deadsun.json`. All values can be cha
 | `zombieSwimming` | true | Zombies swim through water to reach players |
 | `leapStrength` | 0.6 | Horizontal speed of the zombie leap |
 | `leapHeight` | 0.4 | Vertical speed of the zombie leap |
-| `leapCooldown` | 120 | Ticks between leaps (20 = 1 second) |
+| `leapCooldown` | 140 | Ticks between leaps (20 = 1 second) |
 
 ### Torch Safety
 
@@ -127,7 +127,7 @@ The mod ships with a JSON config at `config/deadsun.json`. All values can be cha
 |---|---|---|
 | `noisyZombies` | true | Zombies call out near players, attracting others (requires line of sight) |
 | `noisyZombieRange` | 24 | Range of the noisy zombie call (8-64) |
-| `noisyZombieCooldown` | 200 | Ticks between calls (40-400) |
+| `noisyZombieCooldown` | 300 | Ticks between calls (40-600) |
 
 ## Installation
 
