@@ -13,6 +13,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.Difficulty;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.monster.zombie.Zombie;
 import net.minecraft.world.level.Level;
@@ -29,23 +30,21 @@ public class ZombieSpawnHandler {
 
     private static final int NOT_FOUND = Integer.MIN_VALUE;
 
-    private static int tickCounter = 0;
-
     @SuppressWarnings("unchecked")
     private static final net.minecraft.world.entity.EntityType<Zombie> ZOMBIE_TYPE =
             (net.minecraft.world.entity.EntityType<Zombie>) BuiltInRegistries.ENTITY_TYPE.getValue(Identifier.withDefaultNamespace("zombie"));
 
     public static void tick(ServerLevel level) {
         if (!isFeaturesActive(level)) return;
+        if (level.getDifficulty() == Difficulty.PEACEFUL) return;
 
         SoundTrackingHandler.tick(level);
         HordeHandler.tick(level);
         LightTrackingHandler.tick(level);
         FlankingHandler.tick(level);
 
-        int interval = ModConfig.getTicksBetweenSpawnsValue();
-        tickCounter++;
-        if (tickCounter % interval != 0) return;
+        int interval = Math.max(1, ModConfig.getTicksBetweenSpawnsValue());
+        if (level.getGameTime() % interval != 0) return;
 
         List<ServerPlayer> players = level.players();
         if (players.isEmpty()) return;

@@ -12,14 +12,11 @@ import java.util.List;
 
 public class FlankingHandler {
 
-    private static int tickCounter = 0;
-
     public static void tick(ServerLevel level) {
         if (!ModConfig.isCoordinatedFlankingValue()) return;
 
-        tickCounter++;
-        int interval = ModConfig.getFlankingUpdateIntervalValue();
-        if (tickCounter % interval != 0) return;
+        int interval = Math.max(1, ModConfig.getFlankingUpdateIntervalValue());
+        if (level.getGameTime() % interval != 0) return;
 
         List<ServerPlayer> players = level.players();
         if (players.isEmpty()) return;

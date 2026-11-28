@@ -12,14 +12,11 @@ import java.util.List;
 
 public class LightTrackingHandler {
 
-    private static int tickCounter = 0;
-
     public static void tick(ServerLevel level) {
         if (!ModConfig.isLightTrackingValue()) return;
         if (!isFeaturesActive(level)) return;
 
-        tickCounter++;
-        if (tickCounter % 40 != 0) return;
+        if (level.getGameTime() % 40 != 0) return;
 
         List<ServerPlayer> players = level.players();
         if (players.isEmpty()) return;
