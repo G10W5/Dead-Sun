@@ -312,6 +312,7 @@ public abstract class ZombieLeapMixin {
                 deadsun$wasCrawling = false;
                 if (!deadsun$wasSwimming) {
                     self.setPose(Pose.STANDING);
+                    self.refreshDimensions();
                 }
             }
             return;
@@ -330,30 +331,42 @@ public abstract class ZombieLeapMixin {
             Vec3 flat = new Vec3(toTarget.x, 0, toTarget.z);
             if (flat.lengthSqr() > 0.001) {
                 horizDir = flat.normalize();
-                BlockPos front = feet.offset(
-                        (int) Math.round(horizDir.x), 0, (int) Math.round(horizDir.z));
-                gapAhead = !deadsun$isBlocking(level, front)
-                        && deadsun$isBlocking(level, front.above());
+                int stepX = (int) Math.round(horizDir.x);
+                int stepZ = (int) Math.round(horizDir.z);
+                BlockPos front = feet.offset(stepX, 0, stepZ);
+                gapAhead = deadsun$isOneBlockGap(level, front);
+                if (!gapAhead && stepX != 0 && stepZ != 0) {
+                    gapAhead = deadsun$isOneBlockGap(level, feet.offset(stepX, 0, 0))
+                            || deadsun$isOneBlockGap(level, feet.offset(0, 0, stepZ));
+                }
             }
         }
 
         if (insideOneBlockGap || (self.getTarget() != null && self.onGround() && gapAhead)) {
             if (self.getPose() != Pose.SWIMMING) {
                 self.setPose(Pose.SWIMMING);
+                self.refreshDimensions();
             }
             deadsun$wasCrawling = true;
 
-            if (self.getTarget() != null && gapAhead && !insideOneBlockGap
-                    && (self.horizontalCollision || self.getNavigation().isDone())) {
+            if (self.getTarget() != null
+                    && (insideOneBlockGap || self.horizontalCollision || self.getNavigation().isDone())) {
+                self.getLookControl().setLookAt(self.getTarget());
                 Vec3 cur = self.getDeltaMovement();
-                self.setDeltaMovement(horizDir.x * 0.08, cur.y, horizDir.z * 0.08);
+                self.setDeltaMovement(horizDir.x * 0.10, cur.y, horizDir.z * 0.10);
             }
-        } else if (deadsun$wasCrawling && !headBlocked) {
+        } else if (deadsun$wasCrawling && !headBlocked && !(self.getTarget() != null && gapAhead)) {
             deadsun$wasCrawling = false;
             if (!deadsun$wasSwimming) {
                 self.setPose(Pose.STANDING);
+                self.refreshDimensions();
             }
         }
+    }
+
+    @Unique
+    private static boolean deadsun$isOneBlockGap(ServerLevel level, BlockPos pos) {
+        return !deadsun$isBlocking(level, pos) && deadsun$isBlocking(level, pos.above());
     }
 
     @Unique
@@ -367,7 +380,9 @@ public abstract class ZombieLeapMixin {
         if (inWater && hasTarget) {
             if (self.getPose() != Pose.SWIMMING) {
                 self.setPose(Pose.SWIMMING);
+                self.refreshDimensions();
             }
+            self.setSwimming(true);
             deadsun$wasSwimming = true;
 
             Vec3 toTarget = self.getTarget().position().add(0, 0.5, 0).subtract(self.position());
@@ -381,8 +396,10 @@ public abstract class ZombieLeapMixin {
             }
         } else if (deadsun$wasSwimming && (!inWater || !hasTarget)) {
             deadsun$wasSwimming = false;
+            self.setSwimming(false);
             if (!deadsun$wasCrawling && !deadsun$isBlocking(level, self.blockPosition().above())) {
                 self.setPose(Pose.STANDING);
+                self.refreshDimensions();
             }
         }
     }
