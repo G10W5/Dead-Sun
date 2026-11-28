@@ -11,12 +11,13 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.tags.FluidTags;
+import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.monster.zombie.Zombie;
+import net.minecraft.world.level.pathfinder.Path;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;
@@ -69,6 +70,7 @@ public abstract class ZombieLeapMixin {
 
     @Unique private boolean deadsun$wasCrawling = false;
     @Unique private boolean deadsun$wasSwimming = false;
+    @Unique private int     deadsun$crawlStuckTicks = 0;
 
     @Inject(method = "tick", at = @At("RETURN"))
     private void deadsun$zombieTick(CallbackInfo ci) {
@@ -308,6 +310,7 @@ public abstract class ZombieLeapMixin {
     @Unique
     private void deadsun$tryCrawl(Zombie self, ServerLevel level) {
         if (!ModConfig.isZombieCrawlingValue()) {
+            deadsun$crawlStuckTicks = 0;
             if (deadsun$wasCrawling && !deadsun$isBlocking(level, self.blockPosition().above())) {
                 deadsun$wasCrawling = false;
                 if (!deadsun$wasSwimming) {
@@ -342,21 +345,49 @@ public abstract class ZombieLeapMixin {
             }
         }
 
-        if (insideOneBlockGap || (self.getTarget() != null && self.onGround() && gapAhead)) {
+        Path path = self.getNavigation().getPath();
+        boolean canReachNormally = path != null && path.canReach() && !self.getNavigation().isDone();
+
+        boolean shouldEnterGapCrawl = false;
+        if (self.getTarget() != null && self.onGround() && gapAhead && !canReachNormally
+                && (self.horizontalCollision || self.getNavigation().isDone() || path == null || !path.canReach())) {
+            deadsun$crawlStuckTicks++;
+            shouldEnterGapCrawl = deadsun$wasCrawling || deadsun$crawlStuckTicks >= 6;
+        } else {
+            deadsun$crawlStuckTicks = Math.max(0, deadsun$crawlStuckTicks - 1);
+        }
+
+        if (insideOneBlockGap || shouldEnterGapCrawl) {
             if (self.getPose() != Pose.SWIMMING) {
                 self.setPose(Pose.SWIMMING);
                 self.refreshDimensions();
             }
             deadsun$wasCrawling = true;
 
-            if (self.getTarget() != null
-                    && (insideOneBlockGap || self.horizontalCollision || self.getNavigation().isDone())) {
+            if (self.getTarget() != null && horizDir.lengthSqr() > 0.001) {
+                float yaw = (float) (Mth.atan2(horizDir.z, horizDir.x) * (180.0 / Math.PI)) - 90.0F;
+                self.setYRot(yaw);
+                self.setYBodyRot(yaw);
+                self.setYHeadRot(yaw);
                 self.getLookControl().setLookAt(self.getTarget());
-                Vec3 cur = self.getDeltaMovement();
-                self.setDeltaMovement(horizDir.x * 0.10, cur.y, horizDir.z * 0.10);
+
+                if (insideOneBlockGap || self.horizontalCollision || self.getNavigation().isDone() || !canReachNormally) {
+                    self.getNavigation().stop();
+                    Vec3 cur = self.getDeltaMovement();
+                    self.setDeltaMovement(horizDir.x * 0.045, cur.y, horizDir.z * 0.045);
+                }
             }
-        } else if (deadsun$wasCrawling && !headBlocked && !(self.getTarget() != null && gapAhead)) {
+
+            // Clamp horizontal speed while crawling so zombies move slowly
+            Vec3 cur = self.getDeltaMovement();
+            double horizSpeedSq = cur.x * cur.x + cur.z * cur.z;
+            if (horizSpeedSq > 0.055 * 0.055) {
+                double scale = 0.055 / Math.sqrt(horizSpeedSq);
+                self.setDeltaMovement(cur.x * scale, cur.y, cur.z * scale);
+            }
+        } else if (deadsun$wasCrawling && !headBlocked && !(self.getTarget() != null && gapAhead && !canReachNormally)) {
             deadsun$wasCrawling = false;
+            deadsun$crawlStuckTicks = 0;
             if (!deadsun$wasSwimming) {
                 self.setPose(Pose.STANDING);
                 self.refreshDimensions();
@@ -385,13 +416,26 @@ public abstract class ZombieLeapMixin {
             self.setSwimming(true);
             deadsun$wasSwimming = true;
 
+            // Stop ground navigation so MoveControl doesn't turn the zombie back toward shore
+            self.getNavigation().stop();
+
             Vec3 toTarget = self.getTarget().position().add(0, 0.5, 0).subtract(self.position());
             if (toTarget.lengthSqr() > 0.01) {
                 Vec3 dir = toTarget.normalize();
+                double horizDist = Math.sqrt(dir.x * dir.x + dir.z * dir.z);
+                float targetYaw = (float) (Mth.atan2(dir.z, dir.x) * (180.0 / Math.PI)) - 90.0F;
+                float targetPitch = (float) (-Mth.atan2(dir.y, horizDist) * (180.0 / Math.PI));
+
+                self.setYRot(targetYaw);
+                self.setYBodyRot(targetYaw);
+                self.setYHeadRot(targetYaw);
+                self.setXRot(Mth.clamp(targetPitch, -45.0F, 45.0F));
+                self.getLookControl().setLookAt(self.getTarget());
+
                 Vec3 cur = self.getDeltaMovement();
-                double dx = cur.x * 0.6 + dir.x * 0.14;
-                double dy = Math.max(-0.08, Math.min(0.10, cur.y * 0.5 + dir.y * 0.08));
-                double dz = cur.z * 0.6 + dir.z * 0.14;
+                double dx = Mth.lerp(0.25, cur.x, dir.x * 0.095);
+                double dy = Mth.clamp(Mth.lerp(0.25, cur.y, dir.y * 0.06), -0.05, 0.06);
+                double dz = Mth.lerp(0.25, cur.z, dir.z * 0.095);
                 self.setDeltaMovement(dx, dy, dz);
             }
         } else if (deadsun$wasSwimming && (!inWater || !hasTarget)) {

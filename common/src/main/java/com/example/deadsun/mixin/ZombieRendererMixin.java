@@ -24,7 +24,8 @@ public abstract class ZombieRendererMixin {
                 && state instanceof ZombieRenderState zombieState) {
             float swimAmount = zombieState.swimAmount;
             if (swimAmount > 0.0F) {
-                float targetPitch = zombieState.isInWater ? -90.0F - zombieState.xRot : -90.0F;
+                float clampedXRot = Mth.clamp(zombieState.xRot, -45.0F, 45.0F);
+                float targetPitch = zombieState.isInWater ? -90.0F - clampedXRot : -90.0F;
                 float pitch = Mth.lerp(swimAmount, 0.0F, targetPitch);
                 poseStack.rotateAround(Axis.XP.rotationDegrees(pitch), 0.0F, 0.0F, 0.0F);
                 if (zombieState.isVisuallySwimming) {
