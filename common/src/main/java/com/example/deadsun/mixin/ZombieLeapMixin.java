@@ -263,11 +263,16 @@ public abstract class ZombieLeapMixin {
     }
 
     @Unique
+    private static boolean deadsun$isBlocking(ServerLevel level, BlockPos pos) {
+        return !level.getBlockState(pos).getCollisionShape(level, pos).isEmpty();
+    }
+
+    @Unique
     private static int deadsun$wallHeight(ServerLevel level, BlockPos front) {
         int maxScan = ModConfig.getMaxWallScanValue();
         int height = 0;
         for (int i = 0; i < maxScan; i++) {
-            if (level.getBlockState(front.above(i)).blocksMotion()) {
+            if (deadsun$isBlocking(level, front.above(i))) {
                 height++;
             } else {
                 break;
@@ -279,7 +284,7 @@ public abstract class ZombieLeapMixin {
     @Unique
     private void deadsun$tryCrawl(Zombie self, ServerLevel level) {
         if (!ModConfig.isZombieCrawlingValue()) {
-            if (deadsun$wasCrawling && !level.getBlockState(self.blockPosition().above()).blocksMotion()) {
+            if (deadsun$wasCrawling && !deadsun$isBlocking(level, self.blockPosition().above())) {
                 deadsun$wasCrawling = false;
                 if (!deadsun$wasSwimming) {
                     self.setPose(Pose.STANDING);
@@ -290,8 +295,8 @@ public abstract class ZombieLeapMixin {
         if (deadsun$isClimbing) return;
 
         BlockPos feet = self.blockPosition();
-        boolean feetPassable = !level.getBlockState(feet).blocksMotion();
-        boolean headBlocked = level.getBlockState(feet.above()).blocksMotion();
+        boolean feetPassable = !deadsun$isBlocking(level, feet);
+        boolean headBlocked = deadsun$isBlocking(level, feet.above());
         boolean insideOneBlockGap = feetPassable && headBlocked;
 
         boolean gapAhead = false;
@@ -303,8 +308,8 @@ public abstract class ZombieLeapMixin {
                 horizDir = flat.normalize();
                 BlockPos front = feet.offset(
                         (int) Math.round(horizDir.x), 0, (int) Math.round(horizDir.z));
-                gapAhead = !level.getBlockState(front).blocksMotion()
-                        && level.getBlockState(front.above()).blocksMotion();
+                gapAhead = !deadsun$isBlocking(level, front)
+                        && deadsun$isBlocking(level, front.above());
             }
         }
 
@@ -352,7 +357,7 @@ public abstract class ZombieLeapMixin {
             }
         } else if (deadsun$wasSwimming && (!inWater || !hasTarget)) {
             deadsun$wasSwimming = false;
-            if (!deadsun$wasCrawling && !level.getBlockState(self.blockPosition().above()).blocksMotion()) {
+            if (!deadsun$wasCrawling && !deadsun$isBlocking(level, self.blockPosition().above())) {
                 self.setPose(Pose.STANDING);
             }
         }
@@ -368,7 +373,7 @@ public abstract class ZombieLeapMixin {
         for (int i = 1; i <= steps; i++) {
             BlockPos check = self.blockPosition().offset(
                     (int) Math.round(dir.x * i), 0, (int) Math.round(dir.z * i));
-            if (level.getBlockState(check).blocksMotion()) {
+            if (deadsun$isBlocking(level, check)) {
                 return true;
             }
         }

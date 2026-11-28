@@ -180,10 +180,11 @@ public class ZombieSpawnHandler {
             BlockPos pos = new BlockPos(x, spawnY + 1, z);
 
             if (isEnd && !level.canSeeSky(pos)) continue;
-            BlockState below = level.getBlockState(pos.below());
             BlockState at = level.getBlockState(pos);
-            BlockState above = level.getBlockState(pos.above());
-            if (!below.blocksMotion() || at.blocksMotion() || above.blocksMotion() || !at.getFluidState().isEmpty()) {
+            if (!isSolidBlocking(level, pos.below())
+                    || isSolidBlocking(level, pos)
+                    || isSolidBlocking(level, pos.above())
+                    || !at.getFluidState().isEmpty()) {
                 continue;
             }
             if (!checkBlockLight(level, pos)) continue;
@@ -198,7 +199,7 @@ public class ZombieSpawnHandler {
         int heightmapY = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
         int minY = level.getMinY();
         for (int y = heightmapY; y >= minY; y--) {
-            if (level.getBlockState(new BlockPos(x, y, z)).blocksMotion()) {
+            if (isSolidBlocking(level, new BlockPos(x, y, z))) {
                 return y;
             }
         }
@@ -210,7 +211,7 @@ public class ZombieSpawnHandler {
         for (int y = startY; y >= minY; y--) {
             BlockPos pos = new BlockPos(x, y, z);
             BlockPos below = new BlockPos(x, y - 1, z);
-            if (!level.getBlockState(pos).blocksMotion() && level.getBlockState(below).blocksMotion()) {
+            if (!isSolidBlocking(level, pos) && isSolidBlocking(level, below)) {
                 return y - 1;
             }
         }
@@ -227,18 +228,23 @@ public class ZombieSpawnHandler {
 
         for (int y = fromY; y >= minY; y--) {
             BlockPos check = new BlockPos(x, y, z);
-            if (level.getBlockState(check).blocksMotion()) {
+            if (isSolidBlocking(level, check)) {
                 return y;
             }
         }
         return NOT_FOUND;
     }
 
+    private static boolean isSolidBlocking(ServerLevel level, BlockPos pos) {
+        return !level.getBlockState(pos).getCollisionShape(level, pos).isEmpty();
+    }
+
     private static boolean isValidSpawnPos(ServerLevel level, BlockPos pos) {
-        BlockState below = level.getBlockState(pos.below());
         BlockState at = level.getBlockState(pos);
-        BlockState above = level.getBlockState(pos.above());
-        return below.blocksMotion() && !at.blocksMotion() && !above.blocksMotion() && at.getFluidState().isEmpty();
+        return isSolidBlocking(level, pos.below())
+                && !isSolidBlocking(level, pos)
+                && !isSolidBlocking(level, pos.above())
+                && at.getFluidState().isEmpty();
     }
 
     private static boolean checkBlockLight(ServerLevel level, BlockPos pos) {
