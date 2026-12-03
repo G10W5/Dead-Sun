@@ -4,17 +4,18 @@ import com.example.deadsun.DeadSunMod;
 import com.example.deadsun.config.ModConfig;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.registries.RegisterEvent;
 
 @Mod("deadsun")
 public class DeadSunNeoForge {
     public DeadSunNeoForge(ModContainer container, IEventBus modEventBus) {
         ModConfig.load();
-        container.registerExtensionPoint(
-                net.neoforged.neoforge.client.gui.IConfigScreenFactory.class,
-                (mc, parent) -> ConfigScreenBuilder.buildScreen(parent)
-        );
+        if (FMLEnvironment.getDist().isClient() && ModList.get().isLoaded("cloth_config")) {
+            NeoForgeClientConfig.register(container);
+        }
         modEventBus.addListener(this::onRegister);
         DeadSunMod.LOGGER.info("Dead Sun NeoForge initialized");
     }

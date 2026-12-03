@@ -1,10 +1,8 @@
 package com.example.deadsun.spawn;
 
-import com.example.deadsun.DeadSunMod;
 import com.example.deadsun.awareness.AlphaZombieHandler;
 import com.example.deadsun.awareness.FlankingHandler;
 import com.example.deadsun.awareness.HordeHandler;
-import com.example.deadsun.awareness.LightTrackingHandler;
 import com.example.deadsun.awareness.SoundTrackingHandler;
 import com.example.deadsun.awareness.ZombieVariantHandler;
 import com.example.deadsun.config.ModConfig;
@@ -35,12 +33,11 @@ public class ZombieSpawnHandler {
             (net.minecraft.world.entity.EntityType<Zombie>) BuiltInRegistries.ENTITY_TYPE.getValue(Identifier.withDefaultNamespace("zombie"));
 
     public static void tick(ServerLevel level) {
-        if (!isFeaturesActive(level)) return;
+        if (!ModConfig.isFeaturesActive(level)) return;
         if (level.getDifficulty() == Difficulty.PEACEFUL) return;
 
         SoundTrackingHandler.tick(level);
         HordeHandler.tick(level);
-        LightTrackingHandler.tick(level);
         FlankingHandler.tick(level);
 
         int interval = Math.max(1, ModConfig.getTicksBetweenSpawnsValue());
@@ -76,33 +73,6 @@ public class ZombieSpawnHandler {
                 for (int i = 0; i < toSpawn; i++) {
                     BlockPos pos = findSpawnPosition(level, player, effectiveMaxDist, effectiveMinDist, playerOnSurface, isEnd, isNether);
                     if (pos != null) spawnZombie(level, pos);
-                }
-            }
-        }
-
-        tickSoundPathfinding(level);
-    }
-
-    private static void tickSoundPathfinding(ServerLevel level) {
-        if (!ModConfig.isSoundTrackingValue()) return;
-
-        List<ServerPlayer> players = level.players();
-        for (ServerPlayer player : players) {
-            if (player.isSpectator()) continue;
-
-            int range = ModConfig.getSoundHearRangeValue();
-            AABB box = new AABB(
-                    player.getX() - range, player.getY() - 16, player.getZ() - range,
-                    player.getX() + range, player.getY() + 32, player.getZ() + range
-            );
-
-            List<Zombie> zombies = level.getEntitiesOfClass(Zombie.class, box, e -> e.getTarget() == null);
-            for (Zombie zombie : zombies) {
-                if (level.getRandom().nextInt(40) != 0) continue;
-
-                BlockPos sound = SoundTrackingHandler.findNearestSound(level, zombie.blockPosition(), range);
-                if (sound != null) {
-                    zombie.getNavigation().moveTo(sound.getX() + 0.5, sound.getY(), sound.getZ() + 0.5, 0.8);
                 }
             }
         }
@@ -310,11 +280,5 @@ public class ZombieSpawnHandler {
         }
         ZombieVariantHandler.assignVariant(zombie);
         level.addFreshEntity(zombie);
-    }
-
-    private static boolean isFeaturesActive(ServerLevel level) {
-        int days = ModConfig.getDaysBeforeActivationValue();
-        if (days <= 0) return true;
-        return level.getDefaultClockTime() / 24000 >= days;
     }
 }

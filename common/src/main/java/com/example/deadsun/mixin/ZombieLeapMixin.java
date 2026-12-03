@@ -3,10 +3,10 @@ package com.example.deadsun.mixin;
 import com.example.deadsun.awareness.AlphaZombieHandler;
 import com.example.deadsun.awareness.LightTrackingHandler;
 import com.example.deadsun.awareness.NoisyZombieHandler;
+import com.example.deadsun.awareness.SoundTrackingHandler;
 import com.example.deadsun.awareness.ZombieVariantHandler;
 import com.example.deadsun.config.ModConfig;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -14,7 +14,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.monster.zombie.Drowned;
 import net.minecraft.world.entity.monster.zombie.Zombie;
@@ -77,7 +76,7 @@ public abstract class ZombieLeapMixin {
     private void deadsun$zombieTick(CallbackInfo ci) {
         Zombie self = (Zombie) (Object) this;
         if (self.level().isClientSide()) return;
-        if (!isFeaturesActive(self)) return;
+        if (!ModConfig.isFeaturesActive(self.level())) return;
 
         ServerLevel level = (ServerLevel) self.level();
 
@@ -86,6 +85,7 @@ public abstract class ZombieLeapMixin {
         deadsun$tryCrawl(self, level);
         deadsun$trySwim(self, level);
 
+        SoundTrackingHandler.tickZombie(level, self);
         LightTrackingHandler.tick(level, self);
         NoisyZombieHandler.tick(level, self);
         ZombieVariantHandler.tickVariant(level, self);
@@ -100,7 +100,7 @@ public abstract class ZombieLeapMixin {
 
         net.minecraft.world.entity.player.Player nearest = level.getNearestPlayer(self, 8.0);
         if (!(nearest instanceof ServerPlayer target)) return;
-        if (target.isCreative() || target.isSpectator()) return;
+        if (target.isCreative() || target.isSpectator() || target.isCrouching()) return;
         if (!self.hasLineOfSight(target)) return;
 
         double dist = self.distanceTo(target);
@@ -465,12 +465,5 @@ public abstract class ZombieLeapMixin {
             }
         }
         return false;
-    }
-
-    @Unique
-    private static boolean isFeaturesActive(Zombie self) {
-        int days = ModConfig.getDaysBeforeActivationValue();
-        if (days <= 0) return true;
-        return self.level().getDefaultClockTime() / 24000 >= days;
     }
 }

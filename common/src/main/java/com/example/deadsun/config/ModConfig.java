@@ -3,6 +3,7 @@ package com.example.deadsun.config;
 import com.example.deadsun.DeadSunMod;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
+import net.minecraft.world.level.Level;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -22,7 +23,6 @@ public class ModConfig {
     private int minSpawnDistance = 48;
     private int ticksBetweenSpawns = 80;
     private int maxBlockLight = -1;
-    private boolean requireOpenSky = false;
     private boolean zombieLeap = true;
     private boolean zombiePileUp = true;
     private boolean zombieCrawling = true;
@@ -108,7 +108,6 @@ public class ModConfig {
     public int getMinSpawnDistance() { return minSpawnDistance; }
     public int getTicksBetweenSpawns() { return ticksBetweenSpawns; }
     public int getMaxBlockLight() { return maxBlockLight; }
-    public boolean isRequireOpenSky() { return requireOpenSky; }
     public boolean isZombieLeap() { return zombieLeap; }
     public boolean isZombiePileUp() { return zombiePileUp; }
     public boolean isZombieCrawling() { return zombieCrawling; }
@@ -180,7 +179,6 @@ public class ModConfig {
     public void setMinSpawnDistance(int v) { this.minSpawnDistance = v; }
     public void setTicksBetweenSpawns(int v) { this.ticksBetweenSpawns = v; }
     public void setMaxBlockLight(int v) { this.maxBlockLight = v; }
-    public void setRequireOpenSky(boolean v) { this.requireOpenSky = v; }
     public void setZombieLeap(boolean v) { this.zombieLeap = v; }
     public void setZombiePileUp(boolean v) { this.zombiePileUp = v; }
     public void setZombieCrawling(boolean v) { this.zombieCrawling = v; }
@@ -248,7 +246,6 @@ public class ModConfig {
     public static int getMinSpawnDistanceValue() { return INSTANCE.minSpawnDistance; }
     public static int getTicksBetweenSpawnsValue() { return INSTANCE.ticksBetweenSpawns; }
     public static int getMaxBlockLightValue() { return INSTANCE.maxBlockLight; }
-    public static boolean isRequireOpenSkyValue() { return INSTANCE.requireOpenSky; }
     public static int getTorchRadiusValue() { return INSTANCE.torchRadius; }
     public static float getLootBagDropChanceValue() { return INSTANCE.lootBagDropChance; }
     public static float getEnderPearlDropChanceValue() { return INSTANCE.enderPearlDropChance; }
@@ -313,6 +310,12 @@ public class ModConfig {
     public static double getFlankingRadiusValue() { return INSTANCE.flankingRadius; }
     public static double getFlankingEngageDistanceValue() { return INSTANCE.flankingEngageDistance; }
     public static double getFlankingNavSpeedValue() { return INSTANCE.flankingNavSpeed; }
+
+    public static boolean isFeaturesActive(Level level) {
+        int days = INSTANCE.daysBeforeActivation;
+        if (days <= 0) return true;
+        return level.getDefaultClockTime() / 24000 >= days;
+    }
 
     public static ModConfig getInstance() { return INSTANCE; }
 

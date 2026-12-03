@@ -39,7 +39,7 @@ public abstract class NaturalSpawnerMixin {
             CallbackInfoReturnable<Optional<MobSpawnSettings.SpawnerData>> cir
     ) {
         if (category != MobCategory.MONSTER) return;
-        if (!deadsun$isFeaturesActive(level)) return;
+        if (!ModConfig.isFeaturesActive(level)) return;
 
         if (ModConfig.isAllowOtherHostileMobsValue()) {
             Optional<MobSpawnSettings.SpawnerData> result = cir.getReturnValue();
@@ -50,12 +50,5 @@ public abstract class NaturalSpawnerMixin {
         }
 
         cir.setReturnValue(Optional.empty());
-    }
-
-    @Unique
-    private static boolean deadsun$isFeaturesActive(ServerLevel level) {
-        int days = ModConfig.getDaysBeforeActivationValue();
-        if (days <= 0) return true;
-        return level.getDefaultClockTime() / 24000 >= days;
     }
 }

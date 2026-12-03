@@ -2,12 +2,12 @@ package com.example.deadsun.awareness;
 
 import com.example.deadsun.config.ModConfig;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -16,11 +16,10 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.phys.AABB;
-import net.minecraft.resources.Identifier;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.WeakHashMap;
 
 public class ZombieVariantHandler {
 
@@ -32,7 +31,7 @@ public class ZombieVariantHandler {
 
     private static final Identifier SPEED_MOD_ID = Identifier.fromNamespaceAndPath("deadsun", "runner_speed");
     private static final Identifier BRUTE_SPEED_MOD_ID = Identifier.fromNamespaceAndPath("deadsun", "brute_speed");
-    private static final Map<Integer, Integer> FUSE_TIMERS = new HashMap<>();
+    private static final Map<ServerLevel, Map<Integer, Integer>> FUSE_TIMERS = new WeakHashMap<>();
 
     public static void assignVariant(Zombie zombie) {
         if (!ModConfig.isZombieVariantsValue()) return;
@@ -63,9 +62,9 @@ public class ZombieVariantHandler {
         if (variant.equals(RUNNER)) {
             applyRunnerSpeed(zombie);
         } else if (variant.equals(JUMPER)) {
-            zombie.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, new ItemStack(Items.FEATHER));
+            zombie.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.FEATHER));
         } else if (variant.equals(EXPLODER)) {
-            zombie.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, new ItemStack(Items.TNT));
+            zombie.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.TNT));
         } else if (variant.equals(BRUTE)) {
             applyBruteStats(zombie);
         }
@@ -75,6 +74,7 @@ public class ZombieVariantHandler {
         AttributeInstance speedAttr = zombie.getAttribute(Attributes.MOVEMENT_SPEED);
         if (speedAttr != null) {
             float boost = ModConfig.getRunnerSpeedBoostValue();
+            speedAttr.removeModifier(SPEED_MOD_ID);
             speedAttr.addPermanentModifier(new AttributeModifier(
                     SPEED_MOD_ID, boost, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
         }
@@ -84,12 +84,13 @@ public class ZombieVariantHandler {
         float speedMult = ModConfig.getBruteSpeedMultiplierValue() - 1.0f;
         AttributeInstance speedAttr = zombie.getAttribute(Attributes.MOVEMENT_SPEED);
         if (speedAttr != null) {
+            speedAttr.removeModifier(BRUTE_SPEED_MOD_ID);
             speedAttr.addPermanentModifier(new AttributeModifier(
                     BRUTE_SPEED_MOD_ID, speedMult, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
         }
-        zombie.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, new ItemStack(Items.IRON_AXE));
+        zombie.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.IRON_AXE));
         int strengthLevel = ModConfig.getBruteStrengthLevelValue();
-        zombie.addEffect(new MobEffectInstance(MobEffects.STRENGTH, -1, strengthLevel - 1, false, false));
+        zombie.addEffect(new MobEffectInstance(MobEffects.STRENGTH, -1, Math.max(0, strengthLevel - 1), false, false));
     }
 
     public static boolean isVariant(Zombie zombie) {
@@ -159,20 +160,24 @@ public class ZombieVariantHandler {
     private static void tickBrute(ServerLevel level, Zombie zombie) {
     }
 
-    public static void clearFuse(int entityId) {
-        FUSE_TIMERS.remove(entityId);
+    public static void clearFuse(ServerLevel level, int entityId) {
+        Map<Integer, Integer> levelTimers = FUSE_TIMERS.get(level);
+        if (levelTimers != null) {
+            levelTimers.remove(entityId);
+        }
     }
 
     private static void tickExploder(ServerLevel level, Zombie zombie) {
-        if (FUSE_TIMERS.size() > 64) {
-            FUSE_TIMERS.keySet().removeIf(id -> {
+        Map<Integer, Integer> levelTimers = FUSE_TIMERS.computeIfAbsent(level, k -> new HashMap<>());
+        if (levelTimers.size() > 64) {
+            levelTimers.keySet().removeIf(id -> {
                 var e = level.getEntity(id);
                 return e == null || !e.isAlive();
             });
         }
 
         int entityId = zombie.getId();
-        boolean alreadyFusing = FUSE_TIMERS.containsKey(entityId);
+        boolean alreadyFusing = levelTimers.containsKey(entityId);
 
         Player nearest = level.getNearestPlayer(zombie, 16.0);
         boolean validTarget = nearest != null && !nearest.isCreative() && !nearest.isSpectator();
@@ -183,15 +188,15 @@ public class ZombieVariantHandler {
         boolean inRange = validTarget && zombie.distanceTo(nearest) <= 3.0;
 
         if (inRange && canSee && !alreadyFusing) {
-            FUSE_TIMERS.put(entityId, ModConfig.getExploderFuseTimeValue());
+            levelTimers.put(entityId, ModConfig.getExploderFuseTimeValue());
             zombie.playSound(SoundEvents.TNT_PRIMED, 1.0f, 1.0f);
             alreadyFusing = true;
         }
 
         if (alreadyFusing) {
-            int fuse = FUSE_TIMERS.getOrDefault(entityId, ModConfig.getExploderFuseTimeValue());
+            int fuse = levelTimers.getOrDefault(entityId, ModConfig.getExploderFuseTimeValue());
             fuse--;
-            FUSE_TIMERS.put(entityId, fuse);
+            levelTimers.put(entityId, fuse);
 
             if (zombie.tickCount % 4 == 0) {
                 level.sendParticles(ParticleTypes.SMOKE,
@@ -200,7 +205,7 @@ public class ZombieVariantHandler {
             }
 
             if (fuse <= 0) {
-                FUSE_TIMERS.remove(entityId);
+                levelTimers.remove(entityId);
                 float radius = ModConfig.getExploderExplosionRadiusValue();
                 boolean blocks = ModConfig.isExploderDestroysBlocksValue();
 

@@ -3,11 +3,9 @@ package com.example.deadsun.awareness;
 import com.example.deadsun.config.ModConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.server.level.ServerPlayerGameMode;
+import net.minecraft.world.entity.monster.zombie.Zombie;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
@@ -15,6 +13,7 @@ import java.util.WeakHashMap;
 
 public class SoundTrackingHandler {
 
+    private static final int MAX_MARKERS_PER_LEVEL = 256;
     private static final Map<ServerLevel, List<SoundMarker>> SOUND_MAP = new WeakHashMap<>();
 
     public static void addSound(ServerLevel level, BlockPos pos, float strength) {
@@ -30,6 +29,9 @@ public class SoundTrackingHandler {
             }
         }
 
+        if (markers.size() >= MAX_MARKERS_PER_LEVEL) {
+            markers.remove(0);
+        }
         markers.add(new SoundMarker(pos, strength));
     }
 
@@ -38,7 +40,7 @@ public class SoundTrackingHandler {
         if (markers == null || markers.isEmpty()) return null;
 
         BlockPos best = null;
-        double bestDist = range * range;
+        double bestDist = (double) range * range;
 
         for (SoundMarker m : markers) {
             double dist = m.pos.distSqr(source);
@@ -51,8 +53,23 @@ public class SoundTrackingHandler {
         return best;
     }
 
+    public static void tickZombie(ServerLevel level, Zombie zombie) {
+        if (!ModConfig.isSoundTrackingValue()) return;
+        if (zombie.getTarget() != null) return;
+        if (zombie.tickCount % 20 != 0) return;
+
+        List<SoundMarker> markers = SOUND_MAP.get(level);
+        if (markers == null || markers.isEmpty()) return;
+
+        int range = ModConfig.getSoundHearRangeValue();
+        BlockPos sound = findNearestSound(level, zombie.blockPosition(), range);
+        if (sound != null) {
+            zombie.getNavigation().moveTo(sound.getX() + 0.5, sound.getY(), sound.getZ() + 0.5, 0.8);
+        }
+    }
+
     public static List<SoundMarker> getMarkers(ServerLevel level) {
-        return SOUND_MAP.getOrDefault(level, new ArrayList<>());
+        return SOUND_MAP.getOrDefault(level, List.of());
     }
 
     public static void tick(ServerLevel level) {
@@ -68,12 +85,6 @@ public class SoundTrackingHandler {
                 it.remove();
             }
         }
-    }
-
-    public static boolean isFeaturesActive(ServerLevel level) {
-        int days = ModConfig.getDaysBeforeActivationValue();
-        if (days <= 0) return true;
-        return level.getDefaultClockTime() / 24000 >= days;
     }
 
     public static class SoundMarker {

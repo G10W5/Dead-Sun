@@ -1,6 +1,7 @@
 package com.example.deadsun.mixin;
 
 import com.example.deadsun.awareness.SoundTrackingHandler;
+import com.example.deadsun.config.ModConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayerGameMode;
@@ -23,7 +24,7 @@ public abstract class PlayerActivityMixin {
         if (player.level().isClientSide()) return;
 
         ServerLevel level = (ServerLevel) player.level();
-        if (!SoundTrackingHandler.isFeaturesActive(level)) return;
+        if (!ModConfig.isFeaturesActive(level)) return;
 
         float strength = player.isCrouching() ? 20f : 80f;
         SoundTrackingHandler.addSound(level, pos, strength);

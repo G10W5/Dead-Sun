@@ -1,6 +1,7 @@
 package com.example.deadsun.mixin;
 
 import com.example.deadsun.awareness.SoundTrackingHandler;
+import com.example.deadsun.config.ModConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.server.level.ServerLevel;
@@ -22,7 +23,7 @@ public abstract class ServerLevelSoundMixin {
                                        float volume, float pitch, long seed,
                                        CallbackInfo ci) {
         ServerLevel self = (ServerLevel) (Object) this;
-        if (!SoundTrackingHandler.isFeaturesActive(self)) return;
+        if (!ModConfig.isFeaturesActive(self)) return;
         if (deadsun$shouldIgnoreSource(source)) return;
 
         boolean isPlayer = entity instanceof ServerPlayer;
@@ -41,7 +42,7 @@ public abstract class ServerLevelSoundMixin {
                                        float volume, float pitch, long seed,
                                        CallbackInfo ci) {
         ServerLevel self = (ServerLevel) (Object) this;
-        if (!SoundTrackingHandler.isFeaturesActive(self)) return;
+        if (!ModConfig.isFeaturesActive(self)) return;
         if (deadsun$shouldIgnoreSource(source)) return;
 
         boolean isPlayer = emitter instanceof ServerPlayer;
