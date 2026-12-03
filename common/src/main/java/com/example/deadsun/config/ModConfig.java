@@ -17,12 +17,10 @@ public class ModConfig {
     private int torchRadius = 8;
     private float lootBagDropChance = 0.25f;
     private float enderPearlDropChance = 0.02f;
-    private int spawnDensity = 30;
     private float enderPearlChance = 0.30f;
-    private int spawnRadius = 128;
-    private int minSpawnDistance = 48;
-    private int ticksBetweenSpawns = 80;
     private int maxBlockLight = -1;
+    private boolean useBiomeZombieVariants = true;
+    private float surfaceSpawnChance = 0.25f;
     private boolean zombieLeap = true;
     private boolean zombiePileUp = true;
     private boolean zombieCrawling = true;
@@ -36,8 +34,8 @@ public class ModConfig {
     private float climbStepMin = 1.6f;
     private float climbStepMax = 2.1f;
     private int maxWallScan = 8;
-    private int maxZombiesOverworld = 24;
-    private int maxZombiesEnd = 100;
+    private int maxZombiesOverworld = 50;
+    private int maxZombiesEnd = 80;
     private int maxZombiesNether = 50;
     private boolean groupSpawning = true;
     private int minGroupSize = 2;
@@ -102,12 +100,10 @@ public class ModConfig {
     public int getTorchRadius() { return torchRadius; }
     public float getLootBagDropChance() { return lootBagDropChance; }
     public float getEnderPearlDropChance() { return enderPearlDropChance; }
-    public int getSpawnDensity() { return spawnDensity; }
     public float getEnderPearlChance() { return enderPearlChance; }
-    public int getSpawnRadius() { return spawnRadius; }
-    public int getMinSpawnDistance() { return minSpawnDistance; }
-    public int getTicksBetweenSpawns() { return ticksBetweenSpawns; }
     public int getMaxBlockLight() { return maxBlockLight; }
+    public boolean isUseBiomeZombieVariants() { return useBiomeZombieVariants; }
+    public float getSurfaceSpawnChance() { return surfaceSpawnChance; }
     public boolean isZombieLeap() { return zombieLeap; }
     public boolean isZombiePileUp() { return zombiePileUp; }
     public boolean isZombieCrawling() { return zombieCrawling; }
@@ -173,12 +169,10 @@ public class ModConfig {
     public void setTorchRadius(int v) { this.torchRadius = v; }
     public void setLootBagDropChance(float v) { this.lootBagDropChance = v; }
     public void setEnderPearlDropChance(float v) { this.enderPearlDropChance = v; }
-    public void setSpawnDensity(int v) { this.spawnDensity = v; }
     public void setEnderPearlChance(float v) { this.enderPearlChance = v; }
-    public void setSpawnRadius(int v) { this.spawnRadius = v; }
-    public void setMinSpawnDistance(int v) { this.minSpawnDistance = v; }
-    public void setTicksBetweenSpawns(int v) { this.ticksBetweenSpawns = v; }
     public void setMaxBlockLight(int v) { this.maxBlockLight = v; }
+    public void setUseBiomeZombieVariants(boolean v) { this.useBiomeZombieVariants = v; }
+    public void setSurfaceSpawnChance(float v) { this.surfaceSpawnChance = v; }
     public void setZombieLeap(boolean v) { this.zombieLeap = v; }
     public void setZombiePileUp(boolean v) { this.zombiePileUp = v; }
     public void setZombieCrawling(boolean v) { this.zombieCrawling = v; }
@@ -241,11 +235,9 @@ public class ModConfig {
     public void setFlankingNavSpeed(double v) { this.flankingNavSpeed = v; }
 
     // --- Existing static accessors ---
-    public static int getSpawnDensityValue() { return INSTANCE.spawnDensity; }
-    public static int getSpawnRadiusValue() { return INSTANCE.spawnRadius; }
-    public static int getMinSpawnDistanceValue() { return INSTANCE.minSpawnDistance; }
-    public static int getTicksBetweenSpawnsValue() { return INSTANCE.ticksBetweenSpawns; }
     public static int getMaxBlockLightValue() { return INSTANCE.maxBlockLight; }
+    public static boolean isUseBiomeZombieVariantsValue() { return INSTANCE.useBiomeZombieVariants; }
+    public static float getSurfaceSpawnChanceValue() { return INSTANCE.surfaceSpawnChance; }
     public static int getTorchRadiusValue() { return INSTANCE.torchRadius; }
     public static float getLootBagDropChanceValue() { return INSTANCE.lootBagDropChance; }
     public static float getEnderPearlDropChanceValue() { return INSTANCE.enderPearlDropChance; }

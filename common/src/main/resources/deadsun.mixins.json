@@ -3,6 +3,11 @@
     "package": "com.example.deadsun.mixin",
     "compatibilityLevel": "JAVA_25",
     "mixins": [
+        "ChunkMapAccessor",
+        "LocalMobCapCalculatorAccessor",
+        "MobCountsMixin",
+        "LocalMobCapCalculatorMixin",
+        "SpawnStateMixin",
         "NaturalSpawnerMixin",
         "PatrolSpawnerMixin",
         "ServerLevelTickMixin",
