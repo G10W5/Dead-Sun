@@ -25,7 +25,7 @@ Hardcore zombie apocalypse mod for **Minecraft 26.1.2 – 26.3** (Fabric & NeoFo
 ## Installation
 
 1. Install **Fabric** or **NeoForge** for Minecraft `26.1.2 – 26.3`.
-2. Drop `DeadSun-1.5.0-universal.jar` into your `mods` folder.
+2. Drop `DeadSun-1.5.1-universal.jar` into your `mods` folder.
 3. *(Optional)* Install **Cloth Config** (and **Mod Menu** on Fabric) for the in-game settings screen.
 
 ## Configuration

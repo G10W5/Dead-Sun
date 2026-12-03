@@ -15,6 +15,7 @@
         "PlayerActivityMixin",
         "SpawnPlacementsMixin",
         "MobSunMixin",
+        "MonsterMixin",
         "ZombieMixin",
         "ZombieLeapMixin",
         "LivingEntityMixin"
