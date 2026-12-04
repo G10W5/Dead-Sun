@@ -12,11 +12,9 @@ import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.MobSpawnSettings;
 import net.minecraft.world.level.chunk.ChunkGenerator;
-import net.minecraft.world.level.chunk.LevelChunk;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(NaturalSpawner.class)
@@ -45,23 +43,5 @@ public abstract class NaturalSpawnerMixin {
         if (modified != original) {
             cir.setReturnValue(modified);
         }
-    }
-
-    @ModifyVariable(
-            method = "spawnCategoryForChunk",
-            at = @At("STORE"),
-            ordinal = 0
-    )
-    private static BlockPos deadsun$biasSurfaceSpawn(
-            BlockPos pos,
-            MobCategory category,
-            ServerLevel level,
-            LevelChunk chunk,
-            NaturalSpawner.SpawnPredicate filter,
-            NaturalSpawner.AfterSpawnCallback callback
-    ) {
-        if (category != MobCategory.MONSTER) return pos;
-        if (!ModConfig.isFeaturesActive(level)) return pos;
-        return NaturalSpawningHelper.maybeBiasToSurface(level, chunk, pos);
     }
 }

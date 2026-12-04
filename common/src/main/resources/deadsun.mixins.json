@@ -18,7 +18,8 @@
         "MonsterMixin",
         "ZombieMixin",
         "ZombieLeapMixin",
-        "LivingEntityMixin"
+        "LivingEntityMixin",
+        "StructureTemplatePoolMixin"
     ],
     "client": [
         "ZombieRendererMixin"

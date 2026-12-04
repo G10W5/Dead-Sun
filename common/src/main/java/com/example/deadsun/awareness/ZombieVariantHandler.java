@@ -136,24 +136,10 @@ public class ZombieVariantHandler {
     }
 
     private static void tickJumper(ServerLevel level, Zombie zombie) {
-        if (zombie.onGround() && zombie.getTarget() != null) {
-            double dist = zombie.distanceTo(zombie.getTarget());
-            if (dist < 8.0 && dist > 2.0 && zombie.getRandom().nextInt(30) == 0) {
-                float boost = ModConfig.getJumperLeapBoostValue();
-                zombie.setDeltaMovement(
-                        zombie.getDeltaMovement().x(),
-                        0.6 + boost,
-                        zombie.getDeltaMovement().z()
-                );
-                zombie.fallDistance = 0;
-                zombie.needsSync = true;
-                level.sendParticles(ParticleTypes.CLOUD,
-                        zombie.getX(), zombie.getY(), zombie.getZ(),
-                        5, 0.4, 0.2, 0.4, 0.02);
-                level.sendParticles(ParticleTypes.HAPPY_VILLAGER,
-                        zombie.getX(), zombie.getY() + 0.5, zombie.getZ(),
-                        3, 0.3, 0.3, 0.3, 0.0);
-            }
+        if (!zombie.onGround() && zombie.tickCount % 6 == 0) {
+            level.sendParticles(ParticleTypes.CLOUD,
+                    zombie.getX(), zombie.getY() + 0.1, zombie.getZ(),
+                    1, 0.15, 0.05, 0.15, 0.01);
         }
     }
 

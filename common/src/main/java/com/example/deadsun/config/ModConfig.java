@@ -20,7 +20,6 @@ public class ModConfig {
     private float enderPearlChance = 0.30f;
     private int maxBlockLight = -1;
     private boolean useBiomeZombieVariants = true;
-    private float surfaceSpawnChance = 0.25f;
     private boolean zombieLeap = true;
     private boolean zombiePileUp = true;
     private boolean zombieCrawling = true;
@@ -34,14 +33,15 @@ public class ModConfig {
     private float climbStepMin = 1.6f;
     private float climbStepMax = 2.1f;
     private int maxWallScan = 8;
-    private int maxZombiesOverworld = 50;
-    private int maxZombiesEnd = 80;
-    private int maxZombiesNether = 50;
+    private int maxZombiesOverworld = 45;
+    private int maxZombiesEnd = 50;
+    private int maxZombiesNether = 45;
     private boolean groupSpawning = true;
-    private int minGroupSize = 2;
-    private int maxGroupSize = 4;
+    private int minGroupSize = 1;
+    private int maxGroupSize = 3;
     private boolean allowBabyZombies = true;
     private boolean allowOtherHostileMobs = false;
+    private boolean abandonedVillages = true;
 
     // --- New fields: Days-Before-Activation ---
     private int daysBeforeActivation = 0;
@@ -103,7 +103,6 @@ public class ModConfig {
     public float getEnderPearlChance() { return enderPearlChance; }
     public int getMaxBlockLight() { return maxBlockLight; }
     public boolean isUseBiomeZombieVariants() { return useBiomeZombieVariants; }
-    public float getSurfaceSpawnChance() { return surfaceSpawnChance; }
     public boolean isZombieLeap() { return zombieLeap; }
     public boolean isZombiePileUp() { return zombiePileUp; }
     public boolean isZombieCrawling() { return zombieCrawling; }
@@ -125,6 +124,7 @@ public class ModConfig {
     public int getMaxGroupSize() { return maxGroupSize; }
     public boolean isAllowBabyZombies() { return allowBabyZombies; }
     public boolean isAllowOtherHostileMobs() { return allowOtherHostileMobs; }
+    public boolean isAbandonedVillages() { return abandonedVillages; }
 
     // --- New getters ---
     public int getDaysBeforeActivation() { return daysBeforeActivation; }
@@ -172,7 +172,6 @@ public class ModConfig {
     public void setEnderPearlChance(float v) { this.enderPearlChance = v; }
     public void setMaxBlockLight(int v) { this.maxBlockLight = v; }
     public void setUseBiomeZombieVariants(boolean v) { this.useBiomeZombieVariants = v; }
-    public void setSurfaceSpawnChance(float v) { this.surfaceSpawnChance = v; }
     public void setZombieLeap(boolean v) { this.zombieLeap = v; }
     public void setZombiePileUp(boolean v) { this.zombiePileUp = v; }
     public void setZombieCrawling(boolean v) { this.zombieCrawling = v; }
@@ -194,6 +193,7 @@ public class ModConfig {
     public void setMaxGroupSize(int v) { this.maxGroupSize = v; }
     public void setAllowBabyZombies(boolean v) { this.allowBabyZombies = v; }
     public void setAllowOtherHostileMobs(boolean v) { this.allowOtherHostileMobs = v; }
+    public void setAbandonedVillages(boolean v) { this.abandonedVillages = v; }
 
     // --- New setters ---
     public void setDaysBeforeActivation(int v) { this.daysBeforeActivation = v; }
@@ -237,7 +237,6 @@ public class ModConfig {
     // --- Existing static accessors ---
     public static int getMaxBlockLightValue() { return INSTANCE.maxBlockLight; }
     public static boolean isUseBiomeZombieVariantsValue() { return INSTANCE.useBiomeZombieVariants; }
-    public static float getSurfaceSpawnChanceValue() { return INSTANCE.surfaceSpawnChance; }
     public static int getTorchRadiusValue() { return INSTANCE.torchRadius; }
     public static float getLootBagDropChanceValue() { return INSTANCE.lootBagDropChance; }
     public static float getEnderPearlDropChanceValue() { return INSTANCE.enderPearlDropChance; }
@@ -263,6 +262,7 @@ public class ModConfig {
     public static int getMaxGroupSizeValue() { return INSTANCE.maxGroupSize; }
     public static boolean isAllowBabyZombiesValue() { return INSTANCE.allowBabyZombies; }
     public static boolean isAllowOtherHostileMobsValue() { return INSTANCE.allowOtherHostileMobs; }
+    public static boolean isAbandonedVillagesValue() { return INSTANCE.abandonedVillages; }
 
     // --- New static accessors ---
     public static int getDaysBeforeActivationValue() { return INSTANCE.daysBeforeActivation; }

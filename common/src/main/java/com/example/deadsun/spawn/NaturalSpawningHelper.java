@@ -21,8 +21,6 @@ import net.minecraft.world.level.biome.MobSpawnSettings;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LanternBlock;
-import net.minecraft.world.level.chunk.LevelChunk;
-import net.minecraft.world.level.levelgen.Heightmap;
 
 public final class NaturalSpawningHelper {
 
@@ -92,7 +90,7 @@ public final class NaturalSpawningHelper {
                 }
             }
             if (!hasZombieEntry) {
-                builder.add(new MobSpawnSettings.SpawnerData(ZOMBIE, minCount, maxCount), 60);
+                builder.add(new MobSpawnSettings.SpawnerData(ZOMBIE, minCount, maxCount), 40);
             }
             return builder.build();
         }
@@ -130,23 +128,6 @@ public final class NaturalSpawningHelper {
             return new MobSpawnSettings.SpawnerData(type, 1, Math.min(2, maxCount));
         }
         return new MobSpawnSettings.SpawnerData(type, minCount, maxCount);
-    }
-
-    /**
-     * Gently biases MONSTER chunk spawn attempts toward the surface in open-sky dimensions
-     * so daylight surface encounters remain steady without starving caves or spawning in player rings.
-     */
-    public static BlockPos maybeBiasToSurface(ServerLevel level, LevelChunk chunk, BlockPos pos) {
-        if (level.dimensionType().hasCeiling()) return pos;
-
-        float bias = ModConfig.getSurfaceSpawnChanceValue();
-        if (bias <= 0.0f || level.getRandom().nextFloat() >= bias) return pos;
-
-        int surfaceY = chunk.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, pos.getX(), pos.getZ()) + 1;
-        if (surfaceY >= level.getMinY() + 1) {
-            return new BlockPos(pos.getX(), surfaceY, pos.getZ());
-        }
-        return pos;
     }
 
     /**
