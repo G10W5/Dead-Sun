@@ -33,10 +33,10 @@ public class ConfigScreenBuilder {
                 .setDefaultValue(true).setSaveConsumer(config::setGroupSpawning)
                 .setTooltip(Component.translatable("config.deadsun.groupSpawning.tooltip")).build());
         spawnSub.add(entry.startIntSlider(Component.translatable("config.deadsun.minGroupSize"), config.getMinGroupSize(), 1, 6)
-                .setDefaultValue(1).setSaveConsumer(config::setMinGroupSize)
+                .setDefaultValue(2).setSaveConsumer(config::setMinGroupSize)
                 .setTooltip(Component.translatable("config.deadsun.minGroupSize.tooltip")).build());
         spawnSub.add(entry.startIntSlider(Component.translatable("config.deadsun.maxGroupSize"), config.getMaxGroupSize(), 2, 8)
-                .setDefaultValue(3).setSaveConsumer(config::setMaxGroupSize)
+                .setDefaultValue(4).setSaveConsumer(config::setMaxGroupSize)
                 .setTooltip(Component.translatable("config.deadsun.maxGroupSize.tooltip")).build());
         spawnSub.add(entry.startBooleanToggle(Component.translatable("config.deadsun.allowBabyZombies"), config.isAllowBabyZombies())
                 .setDefaultValue(true).setSaveConsumer(config::setAllowBabyZombies)
@@ -52,7 +52,7 @@ public class ConfigScreenBuilder {
         // Dimension Caps
         SubCategoryBuilder dimSub = entry.startSubCategory(Component.translatable("config.deadsun.subcat.dimensions"));
         dimSub.add(entry.startIntSlider(Component.translatable("config.deadsun.maxZombiesOverworld"), config.getMaxZombiesOverworld(), 10, 200)
-                .setDefaultValue(45).setSaveConsumer(config::setMaxZombiesOverworld)
+                .setDefaultValue(70).setSaveConsumer(config::setMaxZombiesOverworld)
                 .setTooltip(Component.translatable("config.deadsun.maxZombiesOverworld.tooltip")).build());
         dimSub.add(entry.startIntSlider(Component.translatable("config.deadsun.maxZombiesEnd"), config.getMaxZombiesEnd(), 10, 300)
                 .setDefaultValue(50).setSaveConsumer(config::setMaxZombiesEnd)

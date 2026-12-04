@@ -33,12 +33,12 @@ public class ModConfig {
     private float climbStepMin = 1.6f;
     private float climbStepMax = 2.1f;
     private int maxWallScan = 8;
-    private int maxZombiesOverworld = 45;
+    private int maxZombiesOverworld = 70;
     private int maxZombiesEnd = 50;
     private int maxZombiesNether = 45;
     private boolean groupSpawning = true;
-    private int minGroupSize = 1;
-    private int maxGroupSize = 3;
+    private int minGroupSize = 2;
+    private int maxGroupSize = 4;
     private boolean allowBabyZombies = true;
     private boolean allowOtherHostileMobs = false;
     private boolean abandonedVillages = true;

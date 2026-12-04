@@ -25,6 +25,7 @@ import net.minecraft.world.level.block.LanternBlock;
 public final class NaturalSpawningHelper {
 
     public static final int VANILLA_MAGIC_CHUNK_COUNT = 289;
+    public static final float OVERWORLD_SURFACE_CAP_SHARE = 0.40f;
 
     public static final EntityType<?> ZOMBIE =
             BuiltInRegistries.ENTITY_TYPE.getValue(Identifier.withDefaultNamespace("zombie"));
@@ -50,6 +51,16 @@ public final class NaturalSpawningHelper {
         return ModConfig.getMaxZombiesOverworldValue();
     }
 
+    public static int getOverworldSurfaceCap() {
+        int totalCap = ModConfig.getMaxZombiesOverworldValue();
+        if (totalCap <= 0) return 0;
+        return Math.max(1, Math.round(totalCap * OVERWORLD_SURFACE_CAP_SHARE));
+    }
+
+    public static boolean isSurfaceSpawnPos(ServerLevel level, BlockPos pos) {
+        return level.getBrightness(LightLayer.SKY, pos) >= 8;
+    }
+
     /**
      * Transforms vanilla's MONSTER spawn pool for a position while preserving empty
      * monster-free safe biomes (e.g. Mushroom Fields, Deep Dark) and deterministic
@@ -57,6 +68,7 @@ public final class NaturalSpawningHelper {
      */
     public static WeightedList<MobSpawnSettings.SpawnerData> modifyMonsterPool(
             ServerLevel level,
+            BlockPos pos,
             WeightedList<MobSpawnSettings.SpawnerData> original
     ) {
         if (original == null || original.isEmpty()) {
@@ -97,11 +109,15 @@ public final class NaturalSpawningHelper {
 
         // Zombie-only mode
         if (ModConfig.isUseBiomeZombieVariantsValue()) {
+            boolean inWater = level.getFluidState(pos).is(FluidTags.WATER);
+            boolean canSeeSky = level.canSeeSky(pos);
             WeightedList.Builder<MobSpawnSettings.SpawnerData> builder = WeightedList.builder();
             boolean foundAny = false;
             for (Weighted<MobSpawnSettings.SpawnerData> entry : original.unwrap()) {
                 MobSpawnSettings.SpawnerData data = entry.value();
                 if (isZombieFamily(data.type())) {
+                    if (data.type() == DROWNED && !inWater) continue;
+                    if (data.type() == HUSK && !canSeeSky) continue;
                     foundAny = true;
                     builder.add(withConfiguredCounts(data, minCount, maxCount), entry.weight());
                 }

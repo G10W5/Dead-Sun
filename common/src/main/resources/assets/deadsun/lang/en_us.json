@@ -25,7 +25,7 @@
     "config.deadsun.maxBlockLight": "Max Block Light for Spawning",
     "config.deadsun.maxBlockLight.tooltip": "Max block light level for zombies to spawn (-1 = ignore block light)",
     "config.deadsun.maxZombiesOverworld": "Monster Cap (Overworld)",
-    "config.deadsun.maxZombiesOverworld.tooltip": "Per-player monster cap in the Overworld (vanilla default is 70)",
+    "config.deadsun.maxZombiesOverworld.tooltip": "Per-player monster cap in the Overworld (vanilla default is 70; up to 40% spawns on the surface so caves keep full headroom)",
     "config.deadsun.maxZombiesEnd": "Monster Cap (End)",
     "config.deadsun.maxZombiesEnd.tooltip": "Per-player monster cap in the End (vanilla default is 70)",
     "config.deadsun.maxZombiesNether": "Monster Cap (Nether)",

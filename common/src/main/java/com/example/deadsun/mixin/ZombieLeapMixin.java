@@ -65,6 +65,8 @@ public abstract class ZombieLeapMixin {
     @Unique private int     deadsun$climbTicks = 0;
     @Unique private double  deadsun$climbTargetY = 0;
     @Unique private BlockPos deadsun$climbWallBase = null;
+    @Unique private double  deadsun$climbWallTopY = 0;
+    @Unique private int     deadsun$climbHoldTicks = 0;
     @Unique private double  deadsun$wallDirX = 0;
     @Unique private double  deadsun$wallDirZ = 0;
     @Unique private float   deadsun$climbSpeed = 0;
@@ -77,6 +79,8 @@ public abstract class ZombieLeapMixin {
     @Unique private boolean deadsun$wasSwimming = false;
     @Unique private int     deadsun$crawlStuckTicks = 0;
     @Unique private int     deadsun$waterExitTicks = 0;
+    @Unique private int     deadsun$shallowTicks = 0;
+    @Unique private int     deadsun$swimReenterCooldown = 0;
 
     @Inject(method = "tick", at = @At("RETURN"))
     private void deadsun$zombieTick(CallbackInfo ci) {
@@ -167,23 +171,7 @@ public abstract class ZombieLeapMixin {
         if (deadsun$pileUpCooldown > 0) { deadsun$pileUpCooldown--; return; }
 
         if (self.getTarget() == null || self.isInWater() || deadsun$wasCrawling) {
-            deadsun$stuckTicks = Math.max(0, deadsun$stuckTicks - 2);
-            return;
-        }
-
-        if (!self.horizontalCollision) {
-            deadsun$stuckTicks = Math.max(0, deadsun$stuckTicks - 2);
-            return;
-        }
-
-        Path path = self.getNavigation().getPath();
-        if (path != null && path.canReach() && !self.getNavigation().isDone()) {
-            deadsun$stuckTicks = Math.max(0, deadsun$stuckTicks - 2);
-            return;
-        }
-
-        if (self.getTarget().getY() <= self.getY() + 1.2 && self.hasLineOfSight(self.getTarget())) {
-            deadsun$stuckTicks = Math.max(0, deadsun$stuckTicks - 2);
+            deadsun$stuckTicks = Math.max(0, deadsun$stuckTicks - 1);
             return;
         }
 
@@ -192,18 +180,36 @@ public abstract class ZombieLeapMixin {
         if (flat.lengthSqr() < 0.001) return;
         Vec3 horizDir = flat.normalize();
 
-        BlockPos front = self.blockPosition().offset(
-                (int) Math.round(horizDir.x), 0, (int) Math.round(horizDir.z));
+        if (self.getTarget().getY() <= self.getY() + 1.0 && self.hasLineOfSight(self.getTarget())) {
+            deadsun$stuckTicks = Math.max(0, deadsun$stuckTicks - 1);
+            return;
+        }
 
-        int wallHeight = deadsun$wallHeight(level, front);
         int maxScan = ModConfig.getMaxWallScanValue();
-        if (wallHeight < 2 || wallHeight >= maxScan || deadsun$isBlocking(level, self.blockPosition().above(2))) {
-            deadsun$stuckTicks = Math.max(0, deadsun$stuckTicks - 2);
+        BlockPos feet = new BlockPos(self.getBlockX(), Mth.floor(self.getY() + 0.1), self.getBlockZ());
+        BlockPos front = deadsun$findWallAhead(level, feet, horizDir, maxScan);
+        if (front == null || deadsun$isBlocking(level, feet.above(2))) {
+            deadsun$stuckTicks = Math.max(0, deadsun$stuckTicks - 1);
+            return;
+        }
+
+        double toWallX = (front.getX() + 0.5) - self.getX();
+        double toWallZ = (front.getZ() + 0.5) - self.getZ();
+        double distToWallSq = toWallX * toWallX + toWallZ * toWallZ;
+        if (distToWallSq > 1.75 * 1.75) {
+            deadsun$stuckTicks = Math.max(0, deadsun$stuckTicks - 1);
+            return;
+        }
+
+        Path path = self.getNavigation().getPath();
+        boolean hasActiveReachablePath = path != null && path.canReach() && !self.getNavigation().isDone();
+        if (hasActiveReachablePath && !self.horizontalCollision) {
+            deadsun$stuckTicks = Math.max(0, deadsun$stuckTicks - 1);
             return;
         }
 
         deadsun$stuckTicks++;
-        if (deadsun$stuckTicks < 8) return;
+        if (deadsun$stuckTicks < 5) return;
         deadsun$stuckTicks = 0;
 
         boolean supported = self.onGround() || deadsun$hasZombieSupport(level, self);
@@ -211,32 +217,43 @@ public abstract class ZombieLeapMixin {
 
         int minGroup = ModConfig.getPileUpMinGroupSizeValue();
         int packSize = level.getEntitiesOfClass(Zombie.class,
-                self.getBoundingBox().inflate(2.2), Zombie::isAlive).size();
+                self.getBoundingBox().inflate(3.0), Zombie::isAlive).size();
         if (packSize < minGroup) return;
 
-        double wallTopY = Math.floor(self.getY()) + wallHeight;
-        double pileTopY = deadsun$nearbyPileHeight(level, self, front);
+        int wallHeight = deadsun$wallHeight(level, front, maxScan);
+        double wallTopY = front.getY() + wallHeight;
+        double pileTopY = deadsun$nearbyPileHeight(level, self, front, wallTopY);
         float stepMin = ModConfig.getClimbStepMinValue();
         float stepMax = ModConfig.getClimbStepMaxValue();
         double stepHeight = stepMin + self.getRandom().nextDouble() * (stepMax - stepMin);
-        double targetY = Math.min(Math.min(pileTopY + stepHeight, self.getY() + stepHeight), wallTopY + 0.15);
+        double targetY = Math.min(pileTopY + stepHeight, wallTopY + 0.15);
+        if (wallTopY - targetY > 0.0 && wallTopY - targetY <= 0.45) {
+            targetY = wallTopY + 0.15;
+        }
 
-        if (targetY - self.getY() < 0.5) return;
+        if (targetY - self.getY() < 0.45) return;
+
+        Vec3 wallDir = distToWallSq > 0.001
+                ? new Vec3(toWallX, 0, toWallZ).normalize()
+                : horizDir;
 
         deadsun$isClimbing = true;
         deadsun$climbTicks = 0;
+        deadsun$climbHoldTicks = 0;
         deadsun$climbTargetY = targetY;
+        deadsun$climbWallTopY = wallTopY;
         deadsun$climbWallBase = front.immutable();
-        deadsun$wallDirX = horizDir.x;
-        deadsun$wallDirZ = horizDir.z;
+        deadsun$wallDirX = wallDir.x;
+        deadsun$wallDirZ = wallDir.z;
 
         float sMin = ModConfig.getClimbSpeedMinValue();
         float sMax = ModConfig.getClimbSpeedMaxValue();
         deadsun$climbSpeed = sMin + self.getRandom().nextFloat() * (sMax - sMin);
 
-        deadsun$crestDirX = horizDir.x;
-        deadsun$crestDirZ = horizDir.z;
+        deadsun$crestDirX = wallDir.x;
+        deadsun$crestDirZ = wallDir.z;
 
+        self.getNavigation().stop();
         self.setNoGravity(true);
         self.needsSync = true;
     }
@@ -250,31 +267,55 @@ public abstract class ZombieLeapMixin {
 
         double dx = (deadsun$climbWallBase.getX() + 0.5) - self.getX();
         double dz = (deadsun$climbWallBase.getZ() + 0.5) - self.getZ();
-        if (dx * dx + dz * dz > 2.2 * 2.2) {
+        if (dx * dx + dz * dz > 2.3 * 2.3) {
             deadsun$stopClimb(self);
             return;
         }
 
         deadsun$climbTicks++;
-        if (deadsun$climbTicks > 45 || deadsun$isBlocking(level, self.blockPosition().above(2))) {
+        if (deadsun$climbTicks > 70
+                || (self.getY() < deadsun$climbWallTopY - 0.5 && deadsun$isBlocking(level, self.blockPosition().above(2)))) {
             deadsun$stopClimb(self);
             return;
         }
 
         BlockPos wallAtY = new BlockPos(deadsun$climbWallBase.getX(), Mth.floor(self.getY()), deadsun$climbWallBase.getZ());
-        if (!deadsun$isWallBlock(level, wallAtY) && !deadsun$isWallBlock(level, wallAtY.above())) {
+        boolean hasWallBeside = deadsun$isWallBlock(level, wallAtY)
+                || deadsun$isWallBlock(level, wallAtY.above())
+                || (self.getY() >= deadsun$climbWallTopY - 0.25 && deadsun$isWallBlock(level, wallAtY.below()));
+        if (!hasWallBeside) {
             if (self.getY() >= deadsun$climbWallBase.getY() + 1.5) {
                 deadsun$isClimbing = false;
-                deadsun$crestTicks = 6;
+                deadsun$climbHoldTicks = 0;
+                deadsun$crestTicks = 12;
                 return;
             }
             deadsun$stopClimb(self);
             return;
         }
 
-        if (self.getY() >= deadsun$climbTargetY) {
+        if (self.getY() >= deadsun$climbWallTopY - 0.05) {
             deadsun$isClimbing = false;
-            deadsun$crestTicks = 6;
+            deadsun$climbHoldTicks = 0;
+            deadsun$crestTicks = 12;
+            return;
+        }
+
+        if (deadsun$climbHoldTicks > 0) {
+            deadsun$climbHoldTicks--;
+            if (deadsun$climbHoldTicks <= 0) {
+                deadsun$stopClimb(self);
+                return;
+            }
+            self.setDeltaMovement(deadsun$wallDirX * 0.05, 0.0, deadsun$wallDirZ * 0.05);
+            self.fallDistance = 0;
+            return;
+        }
+
+        if (self.getY() >= deadsun$climbTargetY) {
+            deadsun$climbHoldTicks = 14;
+            self.setDeltaMovement(deadsun$wallDirX * 0.05, 0.0, deadsun$wallDirZ * 0.05);
+            self.fallDistance = 0;
             return;
         }
 
@@ -287,7 +328,7 @@ public abstract class ZombieLeapMixin {
         double wobbleX = (self.getRandom().nextDouble() - 0.5) * 0.02;
         double wobbleZ = (self.getRandom().nextDouble() - 0.5) * 0.02;
 
-        double pressStrength = 0.05;
+        double pressStrength = 0.06;
 
         double remaining = deadsun$climbTargetY - self.getY();
         double speedMult = Math.min(1.0, remaining / 1.5);
@@ -311,11 +352,13 @@ public abstract class ZombieLeapMixin {
 
         double wobbleX = (self.getRandom().nextDouble() - 0.5) * 0.02;
         double wobbleZ = (self.getRandom().nextDouble() - 0.5) * 0.02;
+        double vertSpeed = deadsun$crestTicks > 8 ? 0.04 : -0.05;
+        double fwdSpeed = 0.20;
 
         self.setDeltaMovement(
-                deadsun$crestDirX * 0.14 + wobbleX,
-                0.02,
-                deadsun$crestDirZ * 0.14 + wobbleZ
+                deadsun$crestDirX * fwdSpeed + wobbleX,
+                vertSpeed,
+                deadsun$crestDirZ * fwdSpeed + wobbleZ
         );
         self.fallDistance = 0;
     }
@@ -324,10 +367,12 @@ public abstract class ZombieLeapMixin {
     private void deadsun$stopClimb(Zombie self) {
         deadsun$isClimbing = false;
         deadsun$climbTicks = 0;
+        deadsun$climbHoldTicks = 0;
         deadsun$crestTicks = 0;
         deadsun$climbWallBase = null;
+        deadsun$climbWallTopY = 0;
         self.setNoGravity(false);
-        deadsun$pileUpCooldown = 25 + self.getRandom().nextInt(20);
+        deadsun$pileUpCooldown = 20 + self.getRandom().nextInt(15);
     }
 
     @Unique
@@ -341,14 +386,15 @@ public abstract class ZombieLeapMixin {
     }
 
     @Unique
-    private static double deadsun$nearbyPileHeight(ServerLevel level, Zombie self, BlockPos front) {
-        double radius = 1.4;
+    private static double deadsun$nearbyPileHeight(ServerLevel level, Zombie self, BlockPos front, double wallTopY) {
+        double radius = 1.6;
         AABB box = new AABB(
                 front.getX() - radius, self.getY() - 1.0, front.getZ() - radius,
-                front.getX() + radius + 1, self.getY() + 1.8, front.getZ() + radius + 1
+                front.getX() + radius + 1, wallTopY, front.getZ() + radius + 1
         );
         List<Zombie> nearby = level.getEntitiesOfClass(Zombie.class, box,
-                z -> z != self && z.isAlive() && z.getY() <= self.getY() + 1.8 && (z.onGround() || z.horizontalCollision));
+                z -> z != self && z.isAlive() && z.getY() < wallTopY
+                        && (z.onGround() || z.isNoGravity() || z.horizontalCollision));
         double maxY = self.getY();
         for (Zombie z : nearby) {
             if (z.getY() > maxY) maxY = z.getY();
@@ -368,10 +414,42 @@ public abstract class ZombieLeapMixin {
     }
 
     @Unique
-    private static int deadsun$wallHeight(ServerLevel level, BlockPos front) {
-        int maxScan = ModConfig.getMaxWallScanValue();
+    private static BlockPos deadsun$findWallAhead(ServerLevel level, BlockPos feet, Vec3 horizDir, int maxScan) {
+        int stepX = (int) Math.round(horizDir.x);
+        int stepZ = (int) Math.round(horizDir.z);
+
+        BlockPos best = null;
+        int bestHeight = Integer.MAX_VALUE;
+
+        BlockPos direct = feet.offset(stepX, 0, stepZ);
+        int directH = deadsun$wallHeight(level, direct, maxScan);
+        if (directH >= 2 && directH <= maxScan) {
+            best = direct;
+            bestHeight = directH;
+        }
+
+        if (stepX != 0 && stepZ != 0) {
+            BlockPos adjX = feet.offset(stepX, 0, 0);
+            int adjXH = deadsun$wallHeight(level, adjX, maxScan);
+            if (adjXH >= 2 && adjXH <= maxScan && adjXH < bestHeight) {
+                best = adjX;
+                bestHeight = adjXH;
+            }
+
+            BlockPos adjZ = feet.offset(0, 0, stepZ);
+            int adjZH = deadsun$wallHeight(level, adjZ, maxScan);
+            if (adjZH >= 2 && adjZH <= maxScan && adjZH < bestHeight) {
+                best = adjZ;
+            }
+        }
+
+        return best;
+    }
+
+    @Unique
+    private static int deadsun$wallHeight(ServerLevel level, BlockPos front, int maxScan) {
         int height = 0;
-        for (int i = 0; i < maxScan; i++) {
+        for (int i = 0; i <= maxScan; i++) {
             if (deadsun$isWallBlock(level, front.above(i))) {
                 height++;
             } else {
@@ -479,9 +557,10 @@ public abstract class ZombieLeapMixin {
         if (self instanceof Drowned) return;
         if (!ModConfig.isZombieSwimmingValue()) {
             deadsun$waterExitTicks = 0;
+            deadsun$shallowTicks = 0;
+            deadsun$swimReenterCooldown = 0;
             if (deadsun$wasSwimming) {
                 deadsun$wasSwimming = false;
-                self.setSwimming(false);
                 if (!deadsun$wasCrawling && !deadsun$isBlocking(level, self.blockPosition().above())) {
                     self.setPose(Pose.STANDING);
                     self.refreshDimensions();
@@ -490,6 +569,10 @@ public abstract class ZombieLeapMixin {
             return;
         }
         if (deadsun$isClimbing || deadsun$crestTicks > 0) return;
+
+        if (deadsun$swimReenterCooldown > 0) {
+            deadsun$swimReenterCooldown--;
+        }
 
         if (deadsun$waterExitTicks > 0) {
             deadsun$waterExitTicks--;
@@ -506,56 +589,65 @@ public abstract class ZombieLeapMixin {
                 if (flat.lengthSqr() > 0.001) {
                     Vec3 horizDir = flat.normalize();
                     Vec3 cur = self.getDeltaMovement();
-                    self.setDeltaMovement(horizDir.x * 0.18, cur.y, horizDir.z * 0.18);
+                    self.setDeltaMovement(horizDir.x * 0.20, cur.y, horizDir.z * 0.20);
                 }
             }
             return;
         }
 
+        BlockPos feet = self.blockPosition();
         boolean inWater = self.isInWater();
-        boolean deepEnough = self.isUnderWater() || self.getFluidHeight(FluidTags.WATER) >= 0.4;
         boolean hasTarget = self.getTarget() != null;
+        boolean waterAtFeet = level.getFluidState(feet).is(FluidTags.WATER);
+        boolean waterAboveFeet = level.getFluidState(feet.above()).is(FluidTags.WATER);
+        boolean waterBelowFeet = level.getFluidState(feet.below()).is(FluidTags.WATER);
+        boolean inDeepWater = (waterAtFeet && (waterAboveFeet || waterBelowFeet))
+                || (inWater && waterBelowFeet && level.getFluidState(feet.below(2)).is(FluidTags.WATER));
 
-        if (inWater && deepEnough && hasTarget) {
+        // Branch A: Shallow 1-block water bank assist (stay standing, never enter swim pose)
+        if (inWater && !inDeepWater && !deadsun$wasSwimming && hasTarget) {
+            Vec3 flat = new Vec3(
+                    self.getTarget().getX() - self.getX(),
+                    0.0,
+                    self.getTarget().getZ() - self.getZ()
+            );
+            if (self.horizontalCollision && self.onGround() && flat.lengthSqr() > 0.001) {
+                Vec3 horizDir = flat.normalize();
+                BlockPos bankPos = deadsun$findBlockingAhead(level, feet, horizDir);
+                if (deadsun$isClimbableDryBank(level, feet, bankPos)) {
+                    self.setDeltaMovement(horizDir.x * 0.22, 0.42, horizDir.z * 0.22);
+                    self.needsSync = true;
+                    deadsun$waterExitTicks = 8;
+                }
+            }
+            return;
+        }
+
+        // Branch B: Deep water swimming
+        if (inWater && inDeepWater && hasTarget
+                && (deadsun$wasSwimming || deadsun$swimReenterCooldown == 0 || self.isUnderWater())) {
+            deadsun$shallowTicks = 0;
+
             Vec3 toTarget = self.getTarget().position().add(0, 0.5, 0).subtract(self.position());
             Vec3 flat = new Vec3(toTarget.x, 0.0, toTarget.z);
             Vec3 horizDir = flat.lengthSqr() > 0.001 ? flat.normalize() : Vec3.ZERO;
 
-            BlockPos feet = self.blockPosition();
-            BlockPos bankPos = null;
-            if (horizDir.lengthSqr() > 0.001) {
-                int stepX = (int) Math.round(horizDir.x);
-                int stepZ = (int) Math.round(horizDir.z);
-                BlockPos direct = feet.offset(stepX, 0, stepZ);
-                if (deadsun$isBlocking(level, direct)) {
-                    bankPos = direct;
-                } else if (stepX != 0 && stepZ != 0) {
-                    BlockPos adjX = feet.offset(stepX, 0, 0);
-                    BlockPos adjZ = feet.offset(0, 0, stepZ);
-                    if (deadsun$isBlocking(level, adjX)) {
-                        bankPos = adjX;
-                    } else if (deadsun$isBlocking(level, adjZ)) {
-                        bankPos = adjZ;
-                    }
+            if (self.horizontalCollision && !waterAboveFeet && horizDir.lengthSqr() > 0.001) {
+                BlockPos bankPos = deadsun$findBlockingAhead(level, feet, horizDir);
+                if (bankPos == null && !waterAtFeet && waterBelowFeet) {
+                    bankPos = deadsun$findBlockingAhead(level, feet.below(), horizDir);
                 }
-            }
-
-            boolean atBank = self.horizontalCollision || bankPos != null;
-            boolean waterAboveFeet = level.getFluidState(feet.above()).is(FluidTags.WATER);
-
-            if (atBank && horizDir.lengthSqr() > 0.001 && !waterAboveFeet) {
-                boolean spaceAboveFeet = !deadsun$isBlocking(level, feet.above());
-                boolean spaceAboveBank = bankPos == null || !deadsun$isBlocking(level, bankPos.above());
-                if (spaceAboveFeet && spaceAboveBank) {
+                if (deadsun$isClimbableDryBank(level, feet, bankPos)) {
                     deadsun$wasSwimming = false;
-                    self.setSwimming(false);
+                    deadsun$shallowTicks = 0;
+                    deadsun$swimReenterCooldown = 12;
                     if (!deadsun$wasCrawling) {
                         self.setPose(Pose.STANDING);
                         self.refreshDimensions();
                     }
-                    self.setDeltaMovement(horizDir.x * 0.22, 0.36, horizDir.z * 0.22);
+                    self.setDeltaMovement(horizDir.x * 0.24, 0.42, horizDir.z * 0.24);
                     self.needsSync = true;
-                    deadsun$waterExitTicks = 8;
+                    deadsun$waterExitTicks = 12;
                     return;
                 }
             }
@@ -564,7 +656,6 @@ public abstract class ZombieLeapMixin {
                 self.setPose(Pose.SWIMMING);
                 self.refreshDimensions();
             }
-            self.setSwimming(true);
             deadsun$wasSwimming = true;
 
             // Stop ground navigation so MoveControl doesn't turn the zombie back toward shore
@@ -574,37 +665,97 @@ public abstract class ZombieLeapMixin {
                 Vec3 dir = toTarget.normalize();
                 double horizDist = Math.sqrt(dir.x * dir.x + dir.z * dir.z);
                 float targetYaw = (float) (Mth.atan2(dir.z, dir.x) * (180.0 / Math.PI)) - 90.0F;
-                float targetPitch = (float) (-Mth.atan2(dir.y, horizDist) * (180.0 / Math.PI));
+                float rawPitch = (float) (-Mth.atan2(dir.y, horizDist) * (180.0 / Math.PI));
+                float targetPitch = (!waterAboveFeet && toTarget.y > 0)
+                        ? Mth.clamp(rawPitch, -10.0F, 25.0F)
+                        : Mth.clamp(rawPitch, -45.0F, 45.0F);
 
                 self.setYRot(targetYaw);
                 self.setYBodyRot(targetYaw);
                 self.setYHeadRot(targetYaw);
-                self.setXRot(Mth.clamp(targetPitch, -45.0F, 45.0F));
+                self.setXRot(targetPitch);
                 self.getLookControl().setLookAt(self.getTarget());
 
                 Vec3 cur = self.getDeltaMovement();
                 double dx;
                 double dy;
                 double dz;
-                if (atBank && waterAboveFeet && horizDir.lengthSqr() > 0.001) {
+                if (self.horizontalCollision && waterAboveFeet && !deadsun$isBlocking(level, feet.above())
+                        && horizDir.lengthSqr() > 0.001) {
                     dx = Mth.lerp(0.25, cur.x, horizDir.x * 0.06);
                     dy = Math.max(cur.y, 0.14);
                     dz = Mth.lerp(0.25, cur.z, horizDir.z * 0.06);
+                } else if (!waterAboveFeet) {
+                    dx = Mth.lerp(0.25, cur.x, horizDir.x * 0.095);
+                    dz = Mth.lerp(0.25, cur.z, horizDir.z * 0.095);
+                    if (toTarget.y < -1.0) {
+                        dy = Mth.clamp(Mth.lerp(0.25, cur.y, dir.y * 0.08), -0.08, 0.02);
+                    } else {
+                        double surfaceTargetY = (waterAtFeet ? feet.getY() : feet.getY() - 1) + 0.25;
+                        dy = Mth.clamp((surfaceTargetY - self.getY()) * 0.25, -0.05, 0.04);
+                    }
                 } else {
                     dx = Mth.lerp(0.25, cur.x, dir.x * 0.095);
-                    double maxUp = toTarget.y > 0.3 ? 0.12 : 0.08;
-                    dy = cur.y > 0.18 ? cur.y : Mth.clamp(Mth.lerp(0.25, cur.y, dir.y * 0.08), -0.06, maxUp);
+                    dy = Mth.clamp(Mth.lerp(0.25, cur.y, dir.y * 0.09), -0.07, 0.12);
                     dz = Mth.lerp(0.25, cur.z, dir.z * 0.095);
                 }
                 self.setDeltaMovement(dx, dy, dz);
             }
-        } else if (deadsun$wasSwimming && (!inWater || !deepEnough || !hasTarget)) {
-            deadsun$wasSwimming = false;
-            self.setSwimming(false);
-            if (!deadsun$wasCrawling && !deadsun$isBlocking(level, self.blockPosition().above())) {
-                self.setPose(Pose.STANDING);
-                self.refreshDimensions();
+            return;
+        }
+
+        // Branch C: Clean exit with hysteresis
+        if (deadsun$wasSwimming) {
+            if (!inWater || !hasTarget) {
+                deadsun$wasSwimming = false;
+                deadsun$shallowTicks = 0;
+                deadsun$swimReenterCooldown = 10;
+                if (!deadsun$wasCrawling && !deadsun$isBlocking(level, feet.above())) {
+                    self.setPose(Pose.STANDING);
+                    self.refreshDimensions();
+                }
+            } else if (!inDeepWater) {
+                deadsun$shallowTicks++;
+                if (self.onGround() || deadsun$shallowTicks >= 5) {
+                    deadsun$wasSwimming = false;
+                    deadsun$shallowTicks = 0;
+                    deadsun$swimReenterCooldown = 12;
+                    if (!deadsun$wasCrawling && !deadsun$isBlocking(level, feet.above())) {
+                        self.setPose(Pose.STANDING);
+                        self.refreshDimensions();
+                    }
+                }
             }
         }
+    }
+
+    @Unique
+    private static BlockPos deadsun$findBlockingAhead(ServerLevel level, BlockPos feet, Vec3 horizDir) {
+        int stepX = (int) Math.round(horizDir.x);
+        int stepZ = (int) Math.round(horizDir.z);
+        BlockPos direct = feet.offset(stepX, 0, stepZ);
+        if (deadsun$isBlocking(level, direct)) {
+            return direct;
+        }
+        if (stepX != 0 && stepZ != 0) {
+            BlockPos adjX = feet.offset(stepX, 0, 0);
+            if (deadsun$isBlocking(level, adjX)) {
+                return adjX;
+            }
+            BlockPos adjZ = feet.offset(0, 0, stepZ);
+            if (deadsun$isBlocking(level, adjZ)) {
+                return adjZ;
+            }
+        }
+        return null;
+    }
+
+    @Unique
+    private static boolean deadsun$isClimbableDryBank(ServerLevel level, BlockPos feet, BlockPos bankPos) {
+        if (bankPos == null) return false;
+        if (deadsun$isBlocking(level, feet.above())) return false;
+        if (deadsun$isBlocking(level, bankPos.above())) return false;
+        if (level.getFluidState(bankPos.above()).is(FluidTags.WATER)) return false;
+        return !deadsun$isBlocking(level, bankPos.above(2)) || ModConfig.isZombieCrawlingValue();
     }
 }

@@ -4,7 +4,7 @@ Hardcore zombie apocalypse mod for **Minecraft 26.1.2 – 26.3** (Fabric & NeoFo
 
 ## Features
 
-- **Natural Daylight Spawning** — Runs through Minecraft's native chunk spawner with biome-native zombies (Husks in deserts, Drowned in water, curable Zombie Villagers), respects naturally safe biomes (Mushroom Fields, Deep Dark), and replaces other hostiles & pillager patrols by default (`allowOtherHostileMobs` to keep them).
+- **Natural Daylight Spawning** — Runs through Minecraft's native chunk spawner with balanced Overworld surface/cave cap headroom (`40%` surface cap share so caves stay populated), biome-native zombies (Husks in deserts, Drowned in water, curable Zombie Villagers), respects naturally safe biomes (Mushroom Fields, Deep Dark), and replaces other hostiles & pillager patrols by default (`allowOtherHostileMobs` to keep them).
 - **Abandoned Villages** — All newly generated villages spawn as abandoned zombie villages by default (`abandonedVillages`).
 - **Torch Safe Zones** — Torches, soul torches, copper torches, and lanterns block zombie spawns within a configurable radius (default `8` blocks).
 - **Smart Movement** — Zombies climb on each other to scale walls, crawl through 1-block gaps, swim toward targets, leap at close range, and flank in groups.

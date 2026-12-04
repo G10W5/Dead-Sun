@@ -53,8 +53,17 @@ public class FlankingHandler {
         for (int i = 0; i < count; i++) {
             Zombie zombie = attackers.get(i);
 
+            if (zombie.isNoGravity()) continue;
+
             double heightDiff = target.getY() - zombie.getY();
-            if (heightDiff > 3.0) continue;
+            if (heightDiff > 1.5) continue;
+
+            if (!zombie.hasLineOfSight(target)
+                    && (zombie.getNavigation().isDone()
+                    || zombie.getNavigation().getPath() == null
+                    || !zombie.getNavigation().getPath().canReach())) {
+                continue;
+            }
 
             double dx = zombie.getX() - targetPos.x;
             double dz = zombie.getZ() - targetPos.z;
