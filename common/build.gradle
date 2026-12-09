@@ -7,10 +7,6 @@ architectury {
     common("fabric", "neoforge")
 }
 
-repositories {
-    maven { url "https://maven.shedaniel.me/" }
-}
-
 dependencies {
     minecraft "com.mojang:minecraft:${rootProject.minecraft_version}"
     implementation "net.fabricmc:fabric-loader:${rootProject.loader_version}"

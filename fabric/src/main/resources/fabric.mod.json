@@ -1,21 +1,21 @@
 {
     "schemaVersion": 1,
-    "id": "deadsun",
+    "id": "zombieoutbreak",
     "version": "${version}",
-    "name": "Dead Sun",
-    "description": "Hardcore daytime zombie survival with torch safety mechanics.",
-    "authors": ["DeadSun"],
+    "name": "Zombie Outbreak",
+    "description": "Hardcore zombie apocalypse survival mod — zombies roam in daylight, hunt in smart hordes, and take over every dimension.",
+    "authors": ["Glows"],
     "license": "MIT",
-    "icon": "assets/deadsun/icon.png",
+    "icon": "assets/zombieoutbreak/icon.png",
     "environment": "*",
     "entrypoints": {
-        "main": ["com.example.deadsun.fabric.DeadSunFabric"],
-        "modmenu": ["com.example.deadsun.fabric.ModMenuIntegration"]
+        "main": ["com.example.zombieoutbreak.fabric.ZombieOutbreakFabric"],
+        "modmenu": ["com.example.zombieoutbreak.fabric.ModMenuIntegration"]
     },
-    "mixins": ["deadsun.mixins.json"],
+    "mixins": ["zombieoutbreak.mixins.json"],
     "depends": {
-        "fabricloader": ">=0.19.3",
-        "minecraft": ">=26.1.2",
+        "fabricloader": ">=0.20.1",
+        "minecraft": ">=26.4",
         "java": ">=25",
         "fabric-api": "*"
     },

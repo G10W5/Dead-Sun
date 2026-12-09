@@ -1,10 +1,10 @@
-# Dead Sun
+# Zombie Outbreak
 
-Hardcore zombie apocalypse mod for **Minecraft 26.1.2 – 26.3** (Fabric & NeoForge universal JAR). Zombies don't burn in daylight, spawn across all dimensions, and actively hunt you down.
+Hardcore zombie apocalypse survival mod for **Minecraft 26.4** (Fabric & NeoForge universal JAR). Zombies don't burn in daylight, spawn across all dimensions, and actively hunt you down.
 
 ## Features
 
-- **Natural Daylight Spawning** — Runs through Minecraft's native chunk spawner with balanced Overworld surface/cave cap headroom (`40%` surface cap share so caves stay populated), biome-native zombies (Husks in deserts, Drowned in water, curable Zombie Villagers), respects naturally safe biomes (Mushroom Fields, Deep Dark), and replaces other hostiles & pillager patrols by default (`allowOtherHostileMobs` to keep them).
+- **Natural Daylight Spawning** — Runs through Minecraft's native chunk spawner with balanced Overworld surface/cave cap headroom (`40%` surface cap share so caves stay populated), biome-native zombies (Frostbites in Ice Caves & icy biomes, Husks in deserts, Drowned in water, curable Zombie Villagers), respects naturally safe biomes (Mushroom Fields, Deep Dark), and replaces other hostiles & pillager patrols by default (`allowOtherHostileMobs` to keep them).
 - **Abandoned Villages** — All newly generated villages spawn as abandoned zombie villages by default (`abandonedVillages`).
 - **Torch Safe Zones** — Torches, soul torches, copper torches, and lanterns block zombie spawns within a configurable radius (default `8` blocks).
 - **Smart Movement** — Zombies climb on each other to scale walls, crawl through 1-block gaps, swim toward targets, leap at close range, and flank in groups.
@@ -25,13 +25,13 @@ Hardcore zombie apocalypse mod for **Minecraft 26.1.2 – 26.3** (Fabric & NeoFo
 
 ## Installation
 
-1. Install **Fabric** or **NeoForge** for Minecraft `26.1.2 – 26.3`.
-2. Drop `DeadSun-1.5.0-universal.jar` into your `mods` folder.
+1. Install **Fabric** or **NeoForge** for Minecraft `26.4`.
+2. Drop `ZombieOutbreak-1.6.0-universal.jar` into your `mods` folder.
 3. *(Optional)* Install **Cloth Config** (and **Mod Menu** on Fabric) for the in-game settings screen.
 
 ## Configuration
 
-Every feature is toggleable in `config/deadsun.json` or via the in-game Cloth Config screen:
+Every feature is toggleable in `config/zombieoutbreak.json` or via the in-game Cloth Config screen:
 
 - **Spawning & Caps** — `useBiomeZombieVariants`, `groupSpawning`, `minGroupSize`/`maxGroupSize`, `allowBabyZombies`, `allowOtherHostileMobs`, `abandonedVillages`, per-dimension caps (`maxZombiesOverworld` / `Nether` / `End`)
 - **Safety & Activation** — `torchRadius`, `maxBlockLight`, `daysBeforeActivation`

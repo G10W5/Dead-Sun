@@ -1,0 +1,6 @@
+{
+    "parent": "minecraft:item/generated",
+    "textures": {
+        "layer0": "zombieoutbreak:item/loot_bag"
+    }
+}

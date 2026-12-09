@@ -6,11 +6,11 @@ license="MIT"
 modId="${mod_id}"
 version="${version}"
 displayName="${mod_name}"
-description="Hardcore daytime zombie survival with torch safety mechanics."
-authors="DeadSun"
+description="Hardcore zombie apocalypse survival mod — zombies roam in daylight, hunt in smart hordes, and take over every dimension."
+authors="Glows"
 
 [[mixins]]
-config="deadsun.mixins.json"
+config="zombieoutbreak.mixins.json"
 
 [[dependencies.${mod_id}]]
     modId="minecraft"
@@ -22,7 +22,7 @@ config="deadsun.mixins.json"
 [[dependencies.${mod_id}]]
     modId="neoforge"
     type="required"
-    versionRange="[26.1,)"
+    versionRange="[26.4,)"
     ordering="NONE"
     side="BOTH"
 
