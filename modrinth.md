@@ -1,95 +1,84 @@
-# Zombie Outbreak
+<p align="center">
+  <img src="https://raw.githubusercontent.com/G10W5/Dead-Sun/main/docs/banners/hero.png" alt="Zombie Outbreak — Daylight Horde Survival" width="100%" />
+</p>
 
-**The zombie apocalypse survival mod that turns Minecraft into a relentless outbreak.**
+<p align="center">
+  <img src="https://img.shields.io/badge/Dimensions-Overworld%20%C2%B7%20Nether%20%C2%B7%20End-b8251e?style=for-the-badge" alt="Overworld, Nether & End" />
+  <img src="https://img.shields.io/badge/Loaders-Fabric%20%2B%20NeoForge-5a8f3d?style=for-the-badge" alt="Fabric + NeoForge Universal JAR" />
+  <img src="https://img.shields.io/badge/Config-Cloth%20Config%20Optional-d97724?style=for-the-badge" alt="Cloth Config Optional" />
+</p>
 
-The sun no longer protects you. Zombies roam in broad daylight, torches are your refuge, and every dimension has fallen. Every feature is toggleable and configurable — tune the outbreak as brutal or mild as you want.
-
----
-
-## The Outbreak
-
-**Zombies own every dimension.** By default, only zombies spawn in the Overworld, the Nether, and the End. Skeletons, creepers, spiders, and pillager patrols are replaced unless you toggle `allowOtherHostileMobs` on.
-
-**Natural pacing & full cave density.** Spawning runs directly through Minecraft's native chunk spawner with balanced Overworld surface/cave cap headroom (`40%` surface cap share, default cap `70`, groups of `2–4`), keeping caves threatening even in broad daylight without artificial spawn bursts.
-
-**Biome-native zombies & safe biomes.** Spawns **Husks** in deserts, **Frostbites** in Ice Caves and icy biomes, **Drowned** in water, and rare curable **Zombie Villagers** (`useBiomeZombieVariants`), while respecting naturally safe biomes like Mushroom Fields and the Deep Dark. Newly generated villages spawn as **Abandoned Zombie Villages** by default (`abandonedVillages`).
-
-**Sunlight is no longer safe.** Zombies (including Frostbites) do not burn in daylight and spawn across open terrain at noon just as readily as at midnight.
-
-**Torches create safety zones.** Torches, soul torches, copper torches, and lanterns block zombie spawns within a configurable radius (default `8` blocks).
+<p align="center">
+  <strong>No daylight safety. Smarter hordes. Total takeover across every dimension.</strong>
+</p>
 
 ---
 
-## Loot Bags
+<p align="center">
+  <img src="https://raw.githubusercontent.com/G10W5/Dead-Sun/main/docs/banners/the_outbreak.png" alt="The Outbreak" width="100%" />
+</p>
 
-Since non-zombie hostiles are replaced by default, **Loot Bags** drop from zombie kills (`25%` default) to keep progression intact:
+| | |
+|---|---|
+| <img src="https://raw.githubusercontent.com/G10W5/Dead-Sun/main/docs/screenshots/daylight_horde.png" alt="Daylight Horde & Abandoned Village" width="100%" /><br/><sub>**Broad Daylight & Abandoned Villages** — Natural pacing everywhere; 100% zombie villages.</sub> | <img src="https://raw.githubusercontent.com/G10W5/Dead-Sun/main/docs/screenshots/frostbite_caves.png" alt="Frostbites in Ice Caves" width="100%" /><br/><sub>**Biome Variants & Caves** — Biome-native Frostbites, Husks, Drowned & packed caves.</sub> |
 
-- **Overworld Loot Bags:** Gunpowder, Bone, String, Spider Eye, XP Bottles
-- **Nether Loot Bags:** Quartz, Bone, Gold Nuggets, Ghast Tear, XP Bottles
-- **End Loot Bags:** Ender Pearl, Ender Eye, XP Bottles
+<p align="center">
+  <img src="https://raw.githubusercontent.com/G10W5/Dead-Sun/main/docs/screenshots/nether_and_end.png" alt="Nether and End Spawning" width="100%" /><br/>
+  <sub>**Nether & End Spawning** — Full zombie takeover across the Nether and the End with separate per-dimension spawn caps and Loot Bags.</sub>
+</p>
 
-Ender pearls also drop directly from zombies (`2%` default chance) so End progression stays smooth.
-
----
-
-## Smart Zombies
-
-Zombies aren't just mindless — they work together to breach your defenses:
-
-**Coordinated Flanking** — Groups spread out and approach from multiple angles instead of lining up in a single chokepoint.
-
-**Pile-Up Climbing** — Zombies climb on top of each other to scale walls and pillars up to configurable heights.
-
-**Crawling & Swimming** — Zombies squeeze through 1-block gaps and swim smoothly toward targets and up onto dry banks.
-
-**Close-Range Leap** — Zombies lunge at nearby targets unless you're sneaking.
-
-**Sound Tracking & Light Attraction** — Breaking blocks and loud actions draw zombies from afar (sneaking muffles you), and zombies gravitate toward light sources at night.
-
-**Noisy Zombies & Wandering Hordes** — Zombies call out to nearby packs on sight (avoided by sneaking) and periodically converge into wandering hordes.
+<p align="center">
+  <img src="https://raw.githubusercontent.com/G10W5/Dead-Sun/main/docs/screenshots/night_outbreak.png" alt="Nightfall, Light Tracking & Safe Zones" width="85%" /><br/>
+  <sub>**Nightfall, Light Tracking & Safe Zones** — Zombies track light sources at dusk; torches & lanterns block spawns in an 8-block radius.</sub>
+</p>
 
 ---
 
-## Zombie Variants
+<p align="center">
+  <img src="https://raw.githubusercontent.com/G10W5/Dead-Sun/main/docs/banners/smart_hordes.png" alt="Smart Hordes" width="100%" />
+</p>
 
-Not all infected are the same:
+| | |
+|---|---|
+| <img src="https://raw.githubusercontent.com/G10W5/Dead-Sun/main/docs/screenshots/zombie_pileup.png" alt="Zombie Pile-Up Climbing" width="100%" /><br/><sub>**Pile-Up & Wall Climbing** — Zombies stack on each other to scale walls and pillars.</sub> | <img src="https://raw.githubusercontent.com/G10W5/Dead-Sun/main/docs/screenshots/zombie_crawling.png" alt="Zombie Crawling Through 1-Block Gap" width="100%" /><br/><sub>**1-Block Crawling** — Zombies squeeze flat through 1-block gaps into shelters.</sub> |
 
-| Variant | Chance | Behavior |
-|---------|--------|----------|
-| **Runner** | 4% | 45% faster movement speed |
-| **Jumper** | 2.5% | Enhanced leap range with feather boost |
-| **Exploder** | 1.5% | Carries TNT, 2.5-second fuse, explodes like a creeper |
-| **Brute** | 2.5% | Slower tank armed with Strength I and an iron axe |
-| **Alpha** | 1.5% | 60 HP, 1.5x scale, heavy melee damage, guaranteed bonus loot |
-
-Alpha stacks with any variant, while Biome-Native special zombies (Frostbite, Drowned, Zombie Villager) keep their native abilities and gear.
-
----
-
-## Every Feature is Toggleable
-
-Every mechanic is configurable in `config/zombieoutbreak.json` or through the in-game config screen (optional **Cloth Config** / **Mod Menu**):
-
-- **Spawn Settings & Dimension Caps** — Biome variants, group size (`minGroupSize`/`maxGroupSize`), baby zombies, `allowOtherHostileMobs`, `abandonedVillages`, `maxZombiesOverworld` / `Nether` / `End`
-- **Zombie Behavior** — Leap, pile-up climbing, crawling, swimming, coordinated flanking
-- **Torch Safety & Block Light** — Torch radius (`8` default) and optional `maxBlockLight`
-- **Awareness & Hordes** — Sound tracking, light attraction, noisy zombie calls, wandering hordes
-- **Variants, Alphas & Loot** — Per-variant chances, stats, and Loot Bag / Ender Pearl drop rates
-- **Days Before Activation** — Optional grace period (`daysBeforeActivation`) before the outbreak begins
+<p align="center">
+  <img src="https://raw.githubusercontent.com/G10W5/Dead-Sun/main/docs/screenshots/zombie_swimming.png" alt="Swimming & Hunting Zombies" width="85%" /><br/>
+  <sub>**Swimming & Hunting** — Actively swim underwater and climb banks; track sound & flank in groups.</sub>
+</p>
 
 ---
 
-## Technical Details
+<p align="center">
+  <img src="https://raw.githubusercontent.com/G10W5/Dead-Sun/main/docs/banners/variants_and_loot.png" alt="Variants and Loot" width="100%" />
+</p>
 
-- **Platform:** Fabric + NeoForge (single universal JAR)
-- **Minecraft Version:** 26.4 (The Deep Freeze)
-- **Config:** `config/zombieoutbreak.json` + in-game screen via Cloth Config / Mod Menu
-- **Compatibility:** Built for vanilla-native spawning and high modpack compatibility; may overlap with other mods that overhaul zombie AI or hostile spawn pools.
+<p align="center">
+  <img src="https://raw.githubusercontent.com/G10W5/Dead-Sun/main/docs/screenshots/variants_alpha.png" alt="Alpha Zombies & Special Variants" width="85%" /><br/>
+  <sub>**Alpha Zombies & Special Variants** — Towering 1.5× Alphas, special zombie classes & dimension-specific Loot Bags.</sub>
+</p>
+
+| Variant | Chance | Trait |
+|---|---|---|
+| **Runner** | 4% | +45% movement speed |
+| **Jumper** | 2.5% | Feather-boosted leap |
+| **Exploder** | 1.5% | Carries TNT, 2.5s fuse |
+| **Brute** | 2.5% | Heavy Strength I axe fighter |
+| **Alpha** | 1.5% | 60 HP, 1.5× scale, guaranteed Loot Bag + Ender Pearl |
+
+- **Overworld Bags** (`25%` drop): Gunpowder, Bone, String, Spider Eye, XP Bottles
+- **Nether Bags**: Quartz, Bone, Gold Nuggets, Ghast Tear, XP Bottles
+- **End Bags** (+ `2%` direct Ender Pearl drops): Ender Pearl, Ender Eye, XP Bottles
 
 ---
 
-## Installation
+<p align="center">
+  <img src="https://raw.githubusercontent.com/G10W5/Dead-Sun/main/docs/banners/fully_configurable.png" alt="Fully Configurable" width="100%" />
+</p>
 
-1. Install **Fabric** or **NeoForge** for Minecraft **26.4**.
-2. Drop `ZombieOutbreak-1.6.0-universal.jar` into your `mods` folder.
-3. *(Optional)* Install **Cloth Config** (and **Mod Menu** on Fabric) for the in-game config UI.
+<p align="center">
+  <img src="https://raw.githubusercontent.com/G10W5/Dead-Sun/main/docs/screenshots/config_screen.png" alt="In-Game Cloth Config Screen" width="60%" /><br/>
+  <sub>Every mechanic, cap, grace period & variant chance is toggleable in <code>config/zombieoutbreak.json</code> or Cloth Config / Mod Menu.</sub>
+</p>
+
+**Install:** Drop the universal JAR into `mods` on **Fabric** or **NeoForge**.
