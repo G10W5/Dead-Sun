@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/G10W5/Dead-Sun/main/docs/banners/hero.png" alt="Zombie Outbreak — Daylight Horde Survival" width="100%" />
+  <img src="https://raw.githubusercontent.com/G10W5/Dead-Sun/main/docs/banners/hero.png" alt="Zombie Outbreak: Daylight Horde Survival" width="100%" />
 </p>
 
 <p align="center">
@@ -20,16 +20,16 @@
 
 | | |
 |---|---|
-| <img src="https://raw.githubusercontent.com/G10W5/Dead-Sun/main/docs/screenshots/daylight_horde.png" alt="Daylight Horde & Abandoned Village" width="100%" /><br/><sub>**Broad Daylight & Abandoned Villages** — Natural pacing everywhere; 100% zombie villages.</sub> | <img src="https://raw.githubusercontent.com/G10W5/Dead-Sun/main/docs/screenshots/frostbite_caves.png" alt="Frostbites in Ice Caves" width="100%" /><br/><sub>**Biome Variants & Caves** — Biome-native Frostbites, Husks, Drowned & packed caves.</sub> |
+| <img src="https://raw.githubusercontent.com/G10W5/Dead-Sun/main/docs/screenshots/daylight_horde.png" alt="Daylight Horde & Abandoned Village" width="100%" /><br/><sub><strong>Broad Daylight & Abandoned Villages</strong>: Natural pacing everywhere; 100% zombie villages.</sub> | <img src="https://raw.githubusercontent.com/G10W5/Dead-Sun/main/docs/screenshots/frostbite_caves.png" alt="Frostbites in Ice Caves" width="100%" /><br/><sub><strong>Biome Variants & Caves</strong>: Biome-native Frostbites, Husks, Drowned & packed caves.</sub> |
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/G10W5/Dead-Sun/main/docs/screenshots/nether_and_end.png" alt="Nether and End Spawning" width="100%" /><br/>
-  <sub>**Nether & End Spawning** — Full zombie takeover across the Nether and the End with separate per-dimension spawn caps and Loot Bags.</sub>
+  <sub><strong>Nether & End Spawning</strong>: Full zombie takeover across the Nether and the End with separate per-dimension spawn caps and Loot Bags.</sub>
 </p>
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/G10W5/Dead-Sun/main/docs/screenshots/night_outbreak.png" alt="Nightfall, Light Tracking & Safe Zones" width="85%" /><br/>
-  <sub>**Nightfall, Light Tracking & Safe Zones** — Zombies track light sources at dusk; torches & lanterns block spawns in an 8-block radius.</sub>
+  <sub><strong>Nightfall, Light Tracking & Safe Zones</strong>: Zombies track light sources at dusk; torches & lanterns block spawns in an 8-block radius.</sub>
 </p>
 
 ---
@@ -40,11 +40,11 @@
 
 | | |
 |---|---|
-| <img src="https://raw.githubusercontent.com/G10W5/Dead-Sun/main/docs/screenshots/zombie_pileup.png" alt="Zombie Pile-Up Climbing" width="100%" /><br/><sub>**Pile-Up & Wall Climbing** — Zombies stack on each other to scale walls and pillars.</sub> | <img src="https://raw.githubusercontent.com/G10W5/Dead-Sun/main/docs/screenshots/zombie_crawling.png" alt="Zombie Crawling Through 1-Block Gap" width="100%" /><br/><sub>**1-Block Crawling** — Zombies squeeze flat through 1-block gaps into shelters.</sub> |
+| <img src="https://raw.githubusercontent.com/G10W5/Dead-Sun/main/docs/screenshots/zombie_pileup.png" alt="Zombie Pile-Up Climbing" width="100%" /><br/><sub><strong>Pile-Up & Wall Climbing</strong>: Zombies stack on each other to scale walls and pillars.</sub> | <img src="https://raw.githubusercontent.com/G10W5/Dead-Sun/main/docs/screenshots/zombie_crawling.png" alt="Zombie Crawling Through 1-Block Gap" width="100%" /><br/><sub><strong>1-Block Crawling</strong>: Zombies squeeze flat through 1-block gaps into shelters.</sub> |
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/G10W5/Dead-Sun/main/docs/screenshots/zombie_swimming.png" alt="Swimming & Hunting Zombies" width="85%" /><br/>
-  <sub>**Swimming & Hunting** — Actively swim underwater and climb banks; track sound & flank in groups.</sub>
+  <sub><strong>Swimming & Hunting</strong>: Actively swim underwater and climb banks; track sound & flank in groups.</sub>
 </p>
 
 ---
@@ -55,7 +55,7 @@
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/G10W5/Dead-Sun/main/docs/screenshots/variants_alpha.png" alt="Alpha Zombies & Special Variants" width="85%" /><br/>
-  <sub>**Alpha Zombies & Special Variants** — Towering 1.5× Alphas, special zombie classes & dimension-specific Loot Bags.</sub>
+  <sub><strong>Alpha Zombies & Special Variants</strong>: Towering 1.5× Alphas, special zombie classes & dimension-specific Loot Bags.</sub>
 </p>
 
 | Variant | Chance | Trait |

@@ -6,25 +6,25 @@ Hardcore zombie apocalypse survival mod for **Minecraft 26.4** (Fabric & NeoForg
 
 | | |
 |---|---|
-| <img src="docs/screenshots/daylight_horde.png" alt="Daylight Hordes & Abandoned Villages" width="100%" /><br/><sub>**Daylight Hordes & Abandoned Villages**</sub> | <img src="docs/screenshots/frostbite_caves.png" alt="Frostbites in Ice Caves" width="100%" /><br/><sub>**Frostbites in Ice Caves**</sub> |
-| <img src="docs/screenshots/zombie_pileup.png" alt="Zombie Pile-Up Climbing" width="100%" /><br/><sub>**Zombie Pile-Up Climbing**</sub> | <img src="docs/screenshots/variants_alpha.png" alt="Nether Alphas & Variants" width="100%" /><br/><sub>**Nether Alphas & Variants**</sub> |
+| <img src="docs/screenshots/daylight_horde.png" alt="Daylight Hordes & Abandoned Villages" width="100%" /><br/><sub><strong>Daylight Hordes & Abandoned Villages</strong></sub> | <img src="docs/screenshots/frostbite_caves.png" alt="Frostbites in Ice Caves" width="100%" /><br/><sub><strong>Frostbites in Ice Caves</strong></sub> |
+| <img src="docs/screenshots/zombie_pileup.png" alt="Zombie Pile-Up Climbing" width="100%" /><br/><sub><strong>Zombie Pile-Up Climbing</strong></sub> | <img src="docs/screenshots/variants_alpha.png" alt="Nether Alphas & Variants" width="100%" /><br/><sub><strong>Nether Alphas & Variants</strong></sub> |
 
 <p align="center">
   <img src="docs/screenshots/nether_and_end.png" alt="Nether and End Spawning" width="100%" /><br/>
-  <sub>**Nether & End Spawning** — Full zombie takeover across the Nether and the End with per-dimension spawn caps.</sub>
+  <sub><strong>Nether & End Spawning</strong>: Full zombie takeover across the Nether and the End with per-dimension spawn caps.</sub>
 </p>
 
 ## Features
 
-- **Natural Daylight Spawning** — Runs through Minecraft's native chunk spawner with balanced Overworld surface/cave cap headroom (`40%` surface cap share so caves stay populated), biome-native zombies (Frostbites in Ice Caves & icy biomes, Husks in deserts, Drowned in water, curable Zombie Villagers), respects naturally safe biomes (Mushroom Fields, Deep Dark), and replaces other hostiles & pillager patrols by default (`allowOtherHostileMobs` to keep them).
-- **Nether & End Spawning** — Zombies spawn naturally across both the Nether and open End islands with dedicated per-dimension mob caps (`maxZombiesNether`, `maxZombiesEnd`) and dimension-specific Loot Bags.
-- **Abandoned Villages** — All newly generated villages spawn as abandoned zombie villages by default (`abandonedVillages`).
-- **Torch Safe Zones** — Torches, soul torches, copper torches, and lanterns block zombie spawns within a configurable radius (default `8` blocks).
-- **Smart Movement** — Zombies climb on each other to scale walls, crawl through 1-block gaps, swim toward targets, leap at close range, and flank in groups.
-- **Awareness & Hordes** — Zombies investigate player sounds, move toward light at night, call nearby zombies on sight, and roam in wandering hordes. Sneaking reduces noise and avoids leaps/calls.
-- **Variants & Alphas** — Rare **Alpha** zombies (higher HP, damage, scale, guaranteed loot) plus **Runner**, **Jumper**, **Exploder**, and **Brute** variants.
-- **Loot Bags** — Zombies drop dimension-specific Loot Bags (default `25%`) and rare Ender Pearls (`2%`) so progression stays intact without other mobs.
-- **Grace Period** — Optional `daysBeforeActivation` delay before apocalypse mechanics kick in.
+- **Natural Daylight Spawning**: Runs through Minecraft's native chunk spawner with balanced Overworld surface/cave cap headroom (`40%` surface cap share so caves stay populated), biome-native zombies (Frostbites in Ice Caves & icy biomes, Husks in deserts, Drowned in water, curable Zombie Villagers), respects naturally safe biomes (Mushroom Fields, Deep Dark), and replaces other hostiles & pillager patrols by default (`allowOtherHostileMobs` to keep them).
+- **Nether & End Spawning**: Zombies spawn naturally across both the Nether and open End islands with dedicated per-dimension mob caps (`maxZombiesNether`, `maxZombiesEnd`) and dimension-specific Loot Bags.
+- **Abandoned Villages**: All newly generated villages spawn as abandoned zombie villages by default (`abandonedVillages`).
+- **Torch Safe Zones**: Torches, soul torches, copper torches, and lanterns block zombie spawns within a configurable radius (default `8` blocks).
+- **Smart Movement**: Zombies climb on each other to scale walls, crawl through 1-block gaps, swim toward targets, leap at close range, and flank in groups.
+- **Awareness & Hordes**: Zombies investigate player sounds, move toward light at night, call nearby zombies on sight, and roam in wandering hordes. Sneaking reduces noise and avoids leaps/calls.
+- **Variants & Alphas**: Rare **Alpha** zombies (higher HP, damage, scale, guaranteed loot) plus **Runner**, **Jumper**, **Exploder**, and **Brute** variants.
+- **Loot Bags**: Zombies drop dimension-specific Loot Bags (default `25%`) and rare Ender Pearls (`2%`) so progression stays intact without other mobs.
+- **Grace Period**: Optional `daysBeforeActivation` delay before apocalypse mechanics kick in.
 
 ## Loot Bags
 
@@ -46,10 +46,10 @@ Hardcore zombie apocalypse survival mod for **Minecraft 26.4** (Fabric & NeoForg
 
 Every feature is toggleable in `config/zombieoutbreak.json` or via the in-game Cloth Config screen:
 
-- **Spawning & Caps** — `useBiomeZombieVariants`, `groupSpawning`, `minGroupSize`/`maxGroupSize`, `allowBabyZombies`, `allowOtherHostileMobs`, `abandonedVillages`, per-dimension caps (`maxZombiesOverworld` / `Nether` / `End`)
-- **Safety & Activation** — `torchRadius`, `maxBlockLight`, `daysBeforeActivation`
-- **Behavior & AI** — `zombieLeap`, `zombiePileUp`, `zombieCrawling`, `zombieSwimming`, `coordinatedFlanking`, `soundTracking`, `lightTracking`, `wanderingHordes`, `noisyZombies`
-- **Variants, Alphas & Loot** — individual chances/stats for Alphas, Runners, Jumpers, Exploders, Brutes, and drop rates (`lootBagDropChance`, `enderPearlDropChance`, `enderPearlChance`)
+- **Spawning & Caps**: `useBiomeZombieVariants`, `groupSpawning`, `minGroupSize`/`maxGroupSize`, `allowBabyZombies`, `allowOtherHostileMobs`, `abandonedVillages`, per-dimension caps (`maxZombiesOverworld` / `Nether` / `End`)
+- **Safety & Activation**: `torchRadius`, `maxBlockLight`, `daysBeforeActivation`
+- **Behavior & AI**: `zombieLeap`, `zombiePileUp`, `zombieCrawling`, `zombieSwimming`, `coordinatedFlanking`, `soundTracking`, `lightTracking`, `wanderingHordes`, `noisyZombies`
+- **Variants, Alphas & Loot**: individual chances/stats for Alphas, Runners, Jumpers, Exploders, Brutes, and drop rates (`lootBagDropChance`, `enderPearlDropChance`, `enderPearlChance`)
 
 ## Building from Source
 
