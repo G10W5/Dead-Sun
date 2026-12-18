@@ -2,7 +2,7 @@
 
 # Zombie Outbreak
 
-Hardcore zombie apocalypse survival mod for **Minecraft 26.4** (Fabric & NeoForge universal JAR). Zombies don't burn in daylight, spawn across all dimensions, and actively hunt you down.
+Hardcore zombie apocalypse survival mod for **Minecraft 26.4 / 26.4.1** (Fabric & NeoForge universal JAR). Zombies don't burn in daylight, spawn across all dimensions, and actively hunt you down.
 
 | | |
 |---|---|
@@ -38,8 +38,8 @@ Hardcore zombie apocalypse survival mod for **Minecraft 26.4** (Fabric & NeoForg
 
 ## Installation
 
-1. Install **Fabric** or **NeoForge** for Minecraft `26.4`.
-2. Drop `ZombieOutbreak-1.6.0-universal.jar` into your `mods` folder.
+1. Install **Fabric** or **NeoForge** for Minecraft `26.4` / `26.4.1`.
+2. Drop `ZombieOutbreak-1.6.1-universal.jar` into your `mods` folder.
 3. *(Optional)* Install **Cloth Config** (and **Mod Menu** on Fabric) for the in-game settings screen.
 
 ## Configuration
